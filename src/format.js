@@ -37,6 +37,7 @@ export function validateCatalog(data) {
   fields(data, 'catalog', 'default events');
   const ids = index(data.events,'events',100);
   for (const item of data.events) {
+    check(item.id!=='catalog',item.id,'reserved ID');
     fields(item, item.id, 'id name');
     string(item.name, item.id+'.name', 48);
   }
@@ -115,6 +116,7 @@ export function validateEvent(data) {
   fields(data,'event','version id name venue floors roles staff tour');
   check(data.version===1, 'version', 'expected 1');
   check(typeof data.id==='string' && slug.test(data.id), 'id', 'use lowercase letters, digits and dashes, starting with a letter');
+  check(data.id!=='catalog','id','reserved ID');
   string(data.name,'name',48);
   string(data.venue,'venue');
   const floors = index(data.floors,'floors',8);

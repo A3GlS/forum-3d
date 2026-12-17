@@ -161,3 +161,9 @@ body:has(#card.open) #stage.plan{right:355px}
 }
 @media(max-width:365px){#top .brand{padding:6px;max-width:38vw} #top{right:111px}}
 @media(max-height:460px){#team{max-height:calc(100dvh - 64px)} #floors{z-index:1} #team.open{z-index:14}}
+
+.mobile-lang{display:none}
+@media(max-width:820px){
+ .mobile-lang{display:block;float:right;margin-right:8px;padding:6px 9px;font-size:12px;font-weight:800;text-decoration:none;color:var(--gold)}
+ .th p{font-size:11px}
+}

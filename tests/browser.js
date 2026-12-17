@@ -24,6 +24,19 @@ async function check(width){
     assert.ok(b&&b.x>=-1&&b.x+b.width<=width+1,selector+' outside viewport: '+JSON.stringify(b));
   }
   const count=async n=>assert.equal(await el('#list .person').count(),n);
+  if(process.env.CAPTURE==='yes'){
+    const capture=async name=>{
+      const shot=await page.screenshot({type:'jpeg',quality:86});
+      const encoded=shot.toString('base64');
+      for(const part of encoded.match(/.{1,8000}/g))console.log('SHOT_'+name+width+' '+part);
+    };
+    await open('studio.html?event=meetup&lang=en');
+    await capture('studio');
+    await open('?event=forum');
+    await el('#stage canvas').waitFor();
+    await page.waitForTimeout(1200);
+    await capture('map');
+  }
   await open('?demo=1');
   await el('#stage canvas').waitFor();
   assert.equal(await el('a[href^="tel:"]').count(),0);
@@ -99,8 +112,15 @@ async function check(width){
   await page.waitForURL('**/*event=meetup*');
   await el('#stage svg').waitFor();
   await count(5);
-  await open('?event=not-an-event');
+  await page.goto(url+'?event=not-an-event',{waitUntil:'domcontentloaded'});
   await el('#bodyError a').waitFor();
+  assert.match(await el('#bodyError p').textContent(),/Unknown event/);
+  assert.equal(await el('#bodyError a').getAttribute('href'),'./');
+  await page.route('**/src/scene.js',route=>route.abort());
+  await open('?event=meetup');
+  await el('#stage svg').waitFor();
+  assert.equal(await el('#mode').textContent(),'3D');
+  await count(5);
   console.log('PASS catalog and invalid link handling',width);
   await page.close();
 }

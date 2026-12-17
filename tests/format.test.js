@@ -29,7 +29,7 @@ test('empty floor, custom identifiers and extra levels',()=>{
   validateEvent(data);
 });
 test('catalog rejects missing defaults, duplicate and unsafe IDs',()=>{
-  for(const id of ['../map','x.test','https://invalid.example','UPPER','catalog?']){
+  for(const id of ['../map','x.test','https://invalid.example','UPPER','catalog?','catalog']){
     assert.throws(()=>validateCatalog({events:[{id,name:'Demo'}],default:id}));
   }
   assert.throws(()=>validateCatalog({...list,default:'absent'}));

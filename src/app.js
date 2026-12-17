@@ -39,6 +39,10 @@ async function start(){
   $('events').onchange=e=>location.href=link({event:e.target.value,stop:null,demo:null,preview:null});
   $('language').textContent=en?'UZ':'EN';
   $('language').href=link({lang:en?'uz':'en'});
+  const langMobile=$('language').cloneNode(true);
+  langMobile.removeAttribute('id');
+  langMobile.className='mobile-lang';
+  $('teamClose').after(langMobile);
   $('edit').href='./studio.html?'+new URLSearchParams({
     ...(preview?{draft:'1'}:{event:data.id}),lang:en?'en':'uz'
   });
