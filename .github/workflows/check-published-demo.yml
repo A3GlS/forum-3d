@@ -1,0 +1,77 @@
+name: Check published Forum 3D demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-published-demo.yml']
+
+permissions: {}
+
+jobs:
+  public-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public project metadata
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 2 --max-time 15 "https://api.github.com/users/$GITHUB_REPOSITORY_OWNER" |
+            jq -er '"Public owner profile created on " + .created_at'
+      - name: Prepare Chrome test client
+        run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
+      - name: Test the live map at two screen sizes
+        run: |
+          node <<'JS'
+          const {chromium} = require('playwright-core')
+          const assert = require('node:assert/strict')
+          async function check() {
+            const browser = await chromium.launch({
+              channel: 'chrome',
+              args: ['--use-gl=angle', '--use-angle=swiftshader']
+            })
+            try {
+              for (const width of [1280, 375]) {
+                const page = await browser.newPage({viewport:{width,height:812}, reducedMotion:'reduce'})
+                const errors = []
+                page.on('pageerror', e => errors.push(e.message))
+                page.on('requestfailed', req => console.log('Load failure:', new URL(req.url()).hostname))
+                page.setDefaultTimeout(30000)
+                try {
+                  const url = 'https://xasan044.github.io/forum-3d/?demo=1&check=' + process.env.GITHUB_SHA
+                  const response = await page.goto(url, {waitUntil:'domcontentloaded'})
+                  assert.equal(response.status(), 200)
+                  await page.locator('#stage canvas').waitFor()
+                  await page.locator('#load').waitFor({state:'detached'})
+                  assert.equal(await page.locator('a[href^="tel:"]').count(),0)
+                  for (const id of ['A02','A07','B01','B05']) {
+                    await page.locator('#card.open h3').filter({hasText:id}).waitFor()
+                    assert.equal(await page.locator('#floors .on').getAttribute('data-f'),id.startsWith('A')?'f1':'f2')
+                    await page.locator('#next').click()
+                  }
+                  await page.locator('#card.open').waitFor({state:'detached'})
+                  assert.equal(await page.locator('#list .person').count(),7)
+                  await page.locator('[data-f="f1"]').click()
+                  if (width < 821) await page.locator('#teamBtn').click()
+                  assert.equal(await page.locator('#list .person').count(),10)
+                  await page.locator('#q').fill("ro'yxat")
+                  assert.equal(await page.locator('#list .person').count(),2)
+                  await page.locator('#q').fill('')
+                  await page.locator('[data-r="tech"]').click()
+                  assert.equal(await page.locator('#list .person').count(),1)
+                  await page.locator('#list .person').click()
+                  await page.locator('#card.open h3').filter({hasText:'A04'}).waitFor()
+                  await page.locator('#x').click()
+                  assert.deepEqual(errors,[])
+                  console.log('Passed at', width,'px: canvas, tour, floors, roster, filters, card')
+                } finally {
+                  if (errors.length) console.error(errors)
+                  await page.close()
+                }
+              }
+            } finally {
+              await browser.close()
+            }
+          }
+          check().catch(err=>{console.error(err);process.exitCode=1})
+          JS
