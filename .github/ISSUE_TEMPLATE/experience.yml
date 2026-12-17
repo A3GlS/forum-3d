@@ -1,0 +1,42 @@
+name: "Field report · Foydalanish tajribasi"
+description: "Tell us what you tried or used at an event. O‘zbekcha yoki inglizcha yozing."
+title: "[Feedback] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Responses on GitHub are public. Only describe what you actually tried. Do not share names, phone numbers, private links or floor plans.
+
+        Javoblar ochiq. Faqat o‘zingiz sinagan holatni yozing. Ismlar, telefon raqamlari, shaxsiy havolalar va maxfiy rejalarni kiritmang.
+  - type: dropdown
+    id: context
+    attributes:
+      label: "How did you use the project? · Qanday foydalandingiz?"
+      options:
+        - "Demo only · Faqat demo"
+        - "Tried my own layout · O‘z rejam bilan sinov"
+        - "Pilot · Kichik tajriba"
+        - "Used at a real event · Haqiqiy tadbirda ishlatdim"
+        - "Integrated into a project · Boshqa loyihaga qo‘shdim"
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: "What did you try? · Nimani sinadingiz?"
+      description: "Which map or task? A general description is enough. Qaysi xarita yoki vazifa? Umumiy tavsif yetarli."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What worked or got in the way? · Natija va qiyinchiliklar"
+      description: "Include a browser and device type for usability issues. Muammo bo‘lsa, qurilma va brauzer turini yozing."
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: "Optional public example · Ochiq misol havolasi (ixtiyoriy)"
+      description: "Link only if you have permission to share the example. Ulashish mumkin bo‘lgan havolani yozing."

@@ -885,3 +885,10 @@ body:has(#card.open) #stage.plan {
     font-size: 11px;
   }
 }
+
+.community {
+  color: var(--gold);
+  font-weight: 700;
+  display: inline-block;
+  padding-block: 3px;
+}

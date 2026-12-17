@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forum 3D · Tadbir xaritasini sinab ko‘ring</title>
+  <meta name="description" content="Tadbirlar uchun ochiq kodli 2D va 3D xarita. Namunani ko‘ring, o‘z rejangizni yarating yoki GitHub’da hissa qo‘shing.">
+  <meta property="og:title" content="Forum 3D · Tadbir xaritasini sinab ko‘ring">
+  <meta property="og:description" content="Xaritadan jamoani toping. O‘z tadbiringiz uchun reja tuzing. Dasturchilar uchun ochiq vazifalar bor.">
+  <meta property="og:image" content="https://xasan044.github.io/forum-3d/docs/studio.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./src/join.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><b>F</b> Forum 3D</a>
+    <nav><a href="#tasks" data-en="Developers">Dasturchilar</a><a id="locale" href="?lang=en">EN</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="tag" data-en="Open source · MIT">Ochiq kod · MIT</div>
+        <h1 data-en="Give visitors a map they can explore.">Mehmonlarga tadbir yo‘lini ko‘rsating</h1>
+        <p data-en="Find the team across two floors, then make your own venue map in the browser. No account needed to try it.">Ikki qavatli xaritada jamoani toping. Keyin o‘z tadbiringiz rejasini brauzerda chizing. Sinash uchun akkaunt kerak emas.</p>
+        <div class="buttons">
+          <a class="action primary" id="tour" data-view href="./?event=forum&amp;demo=1" target="_blank" rel="noopener" data-en="Try the 3D tour ↗">3D demo ↗</a>
+          <a class="action" data-view href="./?event=forum&amp;view=plan" target="_blank" rel="noopener" data-en="Use 2D">2D xarita</a>
+        </div>
+      </div>
+      <a class="screen" data-view href="./?event=forum" target="_blank" rel="noopener"><img src="./docs/viewer.jpg" alt="Forum 3D · Yoshlar ijod saroyi" width="1280" height="812"></a>
+    </section>
+
+    <section class="split">
+      <div class="guide">
+        <span class="tag" data-en="Try it yourself">Sinab ko‘ring</span>
+        <h2 data-en="Can you find the coffee break?">Kofe-breyk joyini topa olasizmi?</h2>
+        <ol>
+          <li data-en="In the demo, follow the tour from A02 to B05. Which floor did you reach?">Demoda A02 dan B05 gacha o‘ting. Qaysi qavatga chiqdingiz?</li>
+          <li data-en="Open Studio. In Layout, select Welcome and click a free spot to move the stand.">Studio’da «Joylashuv» bo‘limidan Welcome stendini tanlang. Uni ko‘chirish uchun bo‘sh joyni bosing.</li>
+          <li data-en="View the edited hall in 3D. What was confusing or missing?">O‘zgargan zalni 3D ko‘rinishda oching. Qaysi joyi noqulay bo‘ldi?</li>
+        </ol>
+        <a id="studio" data-view class="arrow" href="./studio.html?event=meetup" target="_blank" rel="noopener" data-en="Open Studio ↗">Studio’ni ochish ↗</a>
+      </div>
+      <a class="screen" data-view href="./studio.html?event=meetup" target="_blank" rel="noopener"><img loading="lazy" src="./docs/studio.jpg" alt="Forum 3D Studio · Dev Meetup" width="1280" height="812"></a>
+    </section>
+
+    <section class="report">
+      <div>
+        <h2 data-en="Tell us what you tried">Tajribangizni yozib qoldiring</h2>
+        <p data-en="A short trial, a pilot and a real event are different. Choose what you actually tried. GitHub reports are public. Omit private plans, contacts and credentials.">Demo sinovi, tajriba loyihasi yoki haqiqiy tadbirni alohida belgilang. GitHub’dagi javoblar ochiq. Shaxsiy ma’lumot, maxfiy reja va parollarni yubormang.</p>
+      </div>
+      <a class="action primary" id="report" href="https://github.com/Xasan044/forum-3d/issues/new?template=experience.yml" data-en="Give feedback on GitHub ↗">GitHub’da fikr bildirish ↗</a>
+    </section>
+
+    <section id="tasks">
+      <div class="tag" data-en="For developers">Dasturchilar uchun</div>
+      <h2 data-en="Pick a contribution">Vazifani tanlang</h2>
+      <p data-en="Check that the issue is still open before starting. Include steps to reproduce or tests with your change.">Boshlashdan avval vazifa ochiqligini tekshiring. O‘zgarish bilan birga sinash tartibi yoki test ham yuboring.</p>
+      <div class="issues">
+        <a href="https://github.com/Xasan044/forum-3d/issues/1"><small>#01 · JavaScript</small><b data-en="Keep keyboard focus in Studio">Studio’da Tab bilan maydonlarni almashtirishni tuzating</b><span>↗</span></a>
+        <a href="https://github.com/Xasan044/forum-3d/issues/2"><small>#02 · JSON</small><b data-en="Design a school open-day template">Maktab ochiq eshiklar kuni uchun xarita yarating</b><span>↗</span></a>
+        <a href="https://github.com/Xasan044/forum-3d/issues/3"><small>#03 · Navigation</small><b data-en="Share a direct link to any floor">Tanlangan qavatga havola yaratishni qo‘shing</b><span>↗</span></a>
+      </div>
+      <div class="buttons">
+        <a class="action" href="https://github.com/Xasan044/forum-3d/blob/main/CONTRIBUTING.md" data-en="Contributor guide">Dasturchi yo‘riqnomasi</a>
+        <a class="action" href="https://github.com/Xasan044/forum-3d/issues?q=is%3Aissue%20is%3Aopen" data-en="Open issues ↗">Ochiq vazifalar ↗</a>
+        <a class="arrow" href="https://github.com/Xasan044/forum-3d" data-en="Source code ↗">Dastur kodi ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div>
+      <strong data-en="Know an event organizer or developer?">Tadbir tashkilotchisi yoki dasturchi tanishingiz bormi?</strong>
+      <p data-en="Share the public example. Your draft stays in your tab.">Namunani ulashing. Qoralamangiz shu oynada qoladi.</p>
+    </div>
+    <div class="buttons">
+      <button id="copy" class="action" data-en="Copy link">Havolani olish</button>
+      <a class="action primary" id="telegram" href="https://t.me/share/url?url=https%3A%2F%2Fxasan044.github.io%2Fforum-3d%2Fjoin.html" rel="noopener noreferrer" target="_blank" data-en="Share on Telegram ↗">Telegram’da ulashish ↗</a>
+    </div>
+    <output id="result"></output>
+  </footer>
+  <script type="module" src="./src/join.js"></script>
+</body>
+</html>

@@ -259,6 +259,7 @@ async function start() {
     document.documentElement.lang = 'en';
     for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset.en;
     $('lang').textContent = 'UZ';
+    $('community').href = './join.html?lang=en';
   }
   list = await catalog();
   const template = params.get('event') || list.default;

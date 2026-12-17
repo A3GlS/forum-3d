@@ -2,6 +2,16 @@
 
 A good first contribution is a reproducible bug report, a translation correction or a small floor-plan example with synthetic data.
 
+## Choose a task
+
+Check the [issue list](https://github.com/Xasan044/forum-3d/issues) first. If an issue is already being worked on, a reproduction or a review of the proposed change may be more helpful than a second implementation.
+
+- [Keyboard navigation in Studio](https://github.com/Xasan044/forum-3d/issues/1) — focus order and browser testing.
+- [School open day](https://github.com/Xasan044/forum-3d/issues/2) — build a reusable venue example in JSON.
+- [Floor links](https://github.com/Xasan044/forum-3d/issues/3) — navigation and custom floor IDs.
+
+You can also [share how the map worked for you](https://github.com/Xasan044/forum-3d/issues/new?template=experience.yml) in English or Uzbek. A trial report can be useful even if you did not deploy the app.
+
 ## Set up
 
 Fork the repository and create a branch for one change. Node.js 20+ runs the validator and tests. Use any static HTTP server to open the app.

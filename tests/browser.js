@@ -24,6 +24,19 @@ async function check(width){
     assert.ok(b&&b.x>=-1&&b.x+b.width<=width+1,selector+' outside viewport: '+JSON.stringify(b));
   }
   const count=async n=>assert.equal(await el('#list .person').count(),n);
+  for (const lang of ['uz','en']) {
+    await page.goto(url+'join.html?lang='+lang+'&preview=1&other=ignore',{waitUntil:'domcontentloaded'});
+    assert.equal(await el('html').getAttribute('lang'),lang);
+    assert.equal(await el('.issues a').count(),3);
+    assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true);
+    assert.match(await el('#report').getAttribute('href'),/template=experience\.yml/);
+    const share=new URL(await el('#telegram').getAttribute('href'));
+    assert.equal(share.hostname,'t.me');
+    assert.equal(share.searchParams.get('url'),url+'join.html'+(lang==='en'?'?lang=en':''));
+    for(const key of ['#studio','#tour','#telegram','#copy','#report'])await inside(key);
+    assert.equal(await el('img').first().evaluate(async img=>{await img.decode();return img.naturalWidth}),1280);
+  }
+  console.log('PASS public invitation in Uzbek and English',width);
   await open('?event=forum&demo=1');
   await el('#stage canvas').waitFor();
   assert.equal(await el('a[href^="tel:"]').count(),0);
@@ -37,6 +50,7 @@ async function check(width){
   await el('[data-f="f1"]').click();
   if(width<821)await el('#teamBtn').click();
   await count(10);
+  assert.equal(await el('#team .community').getAttribute('href'),'./join.html');
   await el('#q').fill("ro'yxat");
   await count(2);
   await el('#q').fill('');

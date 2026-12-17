@@ -308,3 +308,11 @@ h1 {
     font-size: 11px;
   }
 }
+
+.community {
+  display: block;
+  margin: 0 22px 18px;
+  color: var(--gold);
+  font-weight: 650;
+  text-underline-offset: 4px;
+}

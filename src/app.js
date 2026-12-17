@@ -65,6 +65,13 @@ async function start() {
   $('teamTitle').textContent = t('Jamoa', 'Team');
   $('teamBtn').textContent = t('Jamoa ro‘yxati', 'Show team');
   $('subtitle').textContent = t('Harakatlar oldindan berilgan', 'Positions are simulated');
+  if (!preview) {
+    const community = node('a', 'community', t('Fikr va hissa ↗', 'Feedback & tasks ↗'));
+    community.href = './join.html' + (en ? '?lang=en' : '');
+    community.target = '_blank';
+    community.rel = 'noopener';
+    $('subtitle').append(' · ', community);
+  }
   $('q').placeholder = t('Kod, vazifa yoki joy…', 'Code, role or place…');
   $('q').setAttribute('aria-label', $('q').placeholder);
   $('floors').setAttribute('aria-label', t('Qavatlar', 'Floors'));

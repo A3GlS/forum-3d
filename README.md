@@ -6,6 +6,14 @@ Build a floor map for a conference, open day or community meetup. Arrange stands
 
 [![Forum 3D Studio showing the example meetup layout](docs/studio.jpg)](https://xasan044.github.io/forum-3d/studio.html?lang=en&event=meetup)
 
+## Help test the map
+
+[Try the short challenge](https://xasan044.github.io/forum-3d/join.html?lang=en) · [O‘zbekcha sinov](https://xasan044.github.io/forum-3d/join.html) · [Share a field report](https://github.com/Xasan044/forum-3d/issues/new?template=experience.yml)
+
+Did you find the coffee break? Can you move a stand on a phone? Reports about confusing steps help as much as successful trials. If you use Forum 3D in a project, you can share a public example with permission.
+
+**For contributors** — browse [open starter tasks](https://github.com/Xasan044/forum-3d/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [all open issues](https://github.com/Xasan044/forum-3d/issues) or the [contribution guide](CONTRIBUTING.md).
+
 ## Make your first event
 
 1. In [Studio](https://xasan044.github.io/forum-3d/studio.html?event=meetup&lang=en), choose **New map** or edit the meetup template. Give your event a unique ID such as `campus-day`.
@@ -45,7 +53,7 @@ npm run event:add -- /path/to/campus-day.json
 npm test
 ```
 
-Use `npm run event:add -- /path/to/campus-day.json --default` instead of the first command to select a new default event. Review and commit the two changed files under `events/`. Serve the repository root on GitHub Pages or another HTTPS static host. Keep the relative paths intact. The public runtime consists of `index.html`, `studio.html`, `src/` and `events/`.
+Use `npm run event:add -- /path/to/campus-day.json --default` instead of the first command to select a new default event. Review and commit the two changed files under `events/`. Serve the repository root on GitHub Pages or another HTTPS static host. Keep the relative paths intact. The public runtime consists of `index.html`, `studio.html`, `join.html`, `src/`, `events/` and the two screenshots in `docs/`.
 
 ## Link or embed
 
