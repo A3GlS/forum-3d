@@ -2,9 +2,10 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Forum 3D · Tashkilotchilar</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forum 3D · Demo</title>
+<meta name="description" content="Yoshlar ijod saroyining ikki qavatli 3D xaritasi. Namuna jamoani vazifasi va joyi bo‘yicha qidiring.">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +17,7 @@ button{cursor:pointer;border:0;background:none}
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* top bar */
 #top{position:fixed;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;z-index:10;pointer-events:none}
 #top>*{pointer-events:auto}
@@ -39,14 +41,13 @@ button{cursor:pointer;border:0;background:none}
 .rc i{width:8px;height:8px;border-radius:50%}
 .rc.on{color:var(--ink);background:rgba(255,255,255,.06)}
 #list{list-style:none;margin:0;padding:4px 8px 10px;overflow-y:auto;flex:1}
-#list li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:12px;cursor:pointer}
+#list li{border-radius:12px}
+#list .person{width:100%;text-align:left;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:8px;border-radius:12px;cursor:pointer}
 #list li:hover{background:rgba(255,255,255,.05)}
 #list li.sel{background:rgba(227,179,65,.12)}
 .av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}
 #list b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #list small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list .call{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(34,197,94,.14);color:#4ADE80}
-#list .call svg{width:16px;height:16px}
 
 /* person card */
 #card{position:fixed;right:12px;top:76px;width:340px;background:var(--pn-solid);border:1px solid var(--bd);border-radius:20px;z-index:11;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateX(120%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
@@ -66,10 +67,6 @@ button{cursor:pointer;border:0;background:none}
 .row b{font-size:14px;font-weight:700}
 .row ul{margin:4px 0 0;padding-left:16px;font-size:13px;color:#CBD5E1}
 .row ul li{margin:2px 0}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.acts a,.acts button{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;text-decoration:none}
-.acts .call2{background:#22C55E;color:#04210F}
-.acts .copy{background:rgba(255,255,255,.08);color:var(--ink)}
 .note{margin:12px 0 0;font-size:11.5px;color:var(--mut);text-align:center}
 
 /* name tags */
@@ -99,28 +96,72 @@ button{cursor:pointer;border:0;background:none}
   .grab{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:8px auto 0}
 }
 @media(min-width:821px){.grab{display:none}}
+#demo{background:var(--gold);color:#1b1609;border-radius:12px;padding:0 15px;height:44px;font-size:13px;font-weight:800}
+#card{max-height:calc(100dvh - 88px);overflow-y:auto}
+#card:not(.open){visibility:hidden}
+.ch{padding-right:54px}
+#tourNav{padding:0 20px 18px}
+#tourNav small{display:block;margin-bottom:8px;color:var(--gold);font-weight:800}
+#tourNav button{width:100%;background:var(--gold);padding:12px;border-radius:12px;color:#15110a;font-weight:800}
+#teamClose{display:none}
+#empty{padding:14px;color:var(--mut)}
+#load div{padding:20px;text-align:center}
+#load button{color:var(--ink);padding:12px;border:1px solid var(--bd);border-radius:10px}
+@media(max-width:820px){
+  #top{left:8px;right:8px;top:8px;gap:6px}
+  #team:not(.open){visibility:hidden}
+  #teamClose{display:block;float:right;padding:3px 10px;font-size:18px}
+  #team{height:min(78dvh,600px)}
+  #roles{flex-wrap:nowrap;overflow-x:auto;flex:none}
+  .rc{flex:none;min-height:34px}
+  .brand{padding:6px 9px;white-space:nowrap}
+  .brand .logo{display:none}
+  #card{max-height:58dvh}
+  #demo{height:42px;padding:0 12px}
+  .cb{padding-bottom:10px}
+  .ch{padding-top:12px;padding-bottom:8px}
+  .row{padding:7px 0}
+  #tourNav{position:sticky;bottom:0;background:var(--pn-solid);padding:8px 20px max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+  .brand b{font-size:12px}
+  .seg button{padding:0 7px}
+  #demo{padding:0 8px}
+}
+@media(max-height:440px){#team{max-height:76dvh} .th p{display:none} .th{padding:6px 12px} #q{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="load"><div><span class="logo">YIS</span>3D sahna yuklanmoqda…</div></div>
+<noscript><style>#load,#team,#top,#teamBtn,#hint{display:none}</style>Demo uchun JavaScript’ni yoqing.</noscript>
+<div id="load" role="status"><div><span class="logo">YIS</span>3D sahna yuklanmoqda…</div></div>
+<script>
+window.setTimeout(() => {
+  const panel=document.getElementById('load');
+  if (!panel) return;
+  panel.innerHTML='<div>3D xarita ochilmadi. Internet va WebGL sozlamalarini tekshiring.<button type="button">Qayta yuklash</button></div>';
+  panel.querySelector('button').onclick=()=>location.reload();
+},15000);
+</script>
 <div id="stage"></div>
 <div id="tags"></div>
 
 <div id="top">
-  <div class="brand"><span class="logo">YIS</span><div><b>Forum · Tashkilotchilar</b><small>Yoshlar ijod saroyi · 3D xarita</small></div></div>
-  <div class="seg" id="floors"><button data-f="f1" class="on">1-qavat</button><button data-f="f2">2-qavat</button></div>
+  <div class="brand"><span class="logo">YIS</span><div><b>Forum 3D</b><small>Yoshlar ijod saroyi · Namuna</small></div></div>
+  <button id="demo" aria-label="Demo bo‘ylab sayohat">Demo</button>
+  <div class="seg" id="floors" role="group" aria-label="Qavatlar"><button data-f="f1" class="on">1-qavat</button><button data-f="f2">2-qavat</button></div>
 </div>
 
 <aside id="team">
   <div class="grab"></div>
-  <div class="th"><h2>Jamoa <span id="cnt" style="color:var(--mut);font-weight:700"></span></h2><p>Odamchaga yoki ro‘yxatga bosing</p>
-  <input id="q" type="search" placeholder="Ism, vazifa yoki joy…"></div>
+  <div class="th"><button id="teamClose" aria-label="Ro‘yxatni yopish">✕</button><h2>Jamoa <span id="cnt" style="color:var(--mut);font-weight:700"></span></h2><p>Demo jamoasi · Harakatlar oldindan berilgan</p>
+  <input id="q" type="search" aria-label="Kod, vazifa yoki joy bo‘yicha qidirish" placeholder="Kod, vazifa yoki joy…"></div>
   <div id="roles"></div>
   <ul id="list"></ul>
 </aside>
 <button id="teamBtn">👥 Jamoa ro‘yxati</button>
 
-<div id="card"><div class="grab"></div><button id="x" aria-label="Yopish">✕</button><div id="cardIn"></div></div>
+<div id="card" role="region" aria-label="Jamoa a’zosi" aria-live="polite"><div class="grab"></div><button id="x" aria-label="Yopish">✕</button><div id="cardIn"></div><div id="tourNav" hidden><small id="tourStep"></small><button id="next"></button></div></div>
 <div id="hint">Aylantirish — sichqoncha · Zoom — g‘ildirak · Odamchaga bosing</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -148,41 +189,42 @@ const ROLES={
  cater:{n:'Kofe-breyk',c:'#D6A274',e:'☕'}
 };
 
+// Demo IDs are local to each floor. Keep this public data free of contact details.
 // path: one point = stands still; several = walks back and forth
 const STAFF=[
- {n:'Aziz Karimov',r:'coord',f:'f1',ph:'+998 90 000 01 01',loc:'1-qavat · Asosiy foye',path:[[420,1060],[1580,1060]],
+ {n:'A01',r:'coord',f:'f1',loc:'1-qavat · Asosiy foye',path:[[420,1060],[1580,1060]],
   d:['Butun tadbir jarayonini boshqaradi','Muammolarni tezkor hal qiladi','Barcha jamoa bilan aloqada']},
- {n:'Malika Yusupova',r:'reg',f:'f1',ph:'+998 90 000 01 02',loc:'1-qavat · Ro‘yxatga olish stoli',path:[[900,912]],face:'s',
+ {n:'A02',r:'reg',f:'f1',loc:'1-qavat · Ro‘yxatga olish stoli',path:[[900,912]],face:'s',
   d:['Mehmonlarni ro‘yxatdan o‘tkazadi','Beyjik va tarqatma materiallar beradi']},
- {n:'Dilnoza Rahimova',r:'reg',f:'f1',ph:'+998 90 000 01 03',loc:'1-qavat · Ro‘yxatga olish stoli',path:[[1052,912]],face:'s',
+ {n:'A03',r:'reg',f:'f1',loc:'1-qavat · Ro‘yxatga olish stoli',path:[[1052,912]],face:'s',
   d:['QR-kod orqali ro‘yxatni tekshiradi','Hamkorlar ro‘yxatini yuritadi']},
- {n:'Sardor Aliyev',r:'tech',f:'f1',ph:'+998 90 000 01 04',loc:'1-qavat · LED ekran',path:[[1185,870]],face:'s',
+ {n:'A04',r:'tech',f:'f1',loc:'1-qavat · LED ekran',path:[[1185,870]],face:'s',
   d:['LED ekran va ovoz tizimi','Taqdimotlarni ishga tushiradi']},
- {n:'Jasur Toshmatov',r:'sec',f:'f1',ph:'+998 90 000 01 05',loc:'1-qavat · Asosiy kirish',path:[[1060,1272]],face:'s',
+ {n:'A05',r:'sec',f:'f1',loc:'1-qavat · Asosiy kirish',path:[[1060,1272]],face:'s',
   d:['Kirishda tartibni saqlaydi','Favqulodda holatda evakuatsiyani boshqaradi']},
- {n:'Nodira Xasanova',r:'host',f:'f1',ph:'+998 90 000 01 06',loc:'1-qavat · Kirish',path:[[900,1240],[700,1150]],
+ {n:'A06',r:'host',f:'f1',loc:'1-qavat · Kirish',path:[[900,1240],[700,1150]],
   d:['Mehmonlarni kutib oladi','Yo‘l ko‘rsatadi va savollarga javob beradi']},
- {n:'Bekzod Ergashev',r:'coord',f:'f1',ph:'+998 90 000 01 07',loc:'1-qavat · GOLD hamkorlar zali',path:[[720,700],[1260,700]],
+ {n:'A07',r:'coord',f:'f1',loc:'1-qavat · GOLD hamkorlar zali',path:[[720,700],[1260,700]],
   d:['GOLD hamkorlar bilan ishlaydi','Stendlar tayyorligini nazorat qiladi']},
- {n:'Shahzod Murodov',r:'vol',f:'f1',ph:'+998 90 000 01 08',loc:'1-qavat · Xonalar bloki',path:[[1540,840]],face:'s',
+ {n:'A08',r:'vol',f:'f1',loc:'1-qavat · Xonalar bloki',path:[[1540,840]],face:'s',
   d:['Xonalar blokiga mas’ul','Xonalarni ochib-yopadi']},
- {n:'Kamola Ismoilova',r:'vol',f:'f1',ph:'+998 90 000 01 09',loc:'1-qavat · Zinapoya (chap)',path:[[580,900]],face:'s',
+ {n:'A09',r:'vol',f:'f1',loc:'1-qavat · Zinapoya (chap)',path:[[580,900]],face:'s',
   d:['2-qavatga yo‘naltiradi','Navbatni tartibga soladi']},
- {n:'Ulug‘bek Nazarov',r:'med',f:'f1',ph:'+998 90 000 01 10',loc:'1-qavat · Tibbiy punkt',path:[[340,1010]],face:'s',
+ {n:'A10',r:'med',f:'f1',loc:'1-qavat · Tibbiy punkt',path:[[340,1010]],face:'s',
   d:['Birinchi tibbiy yordam','Aptechka va suv bilan ta’minlaydi']},
- {n:'Gulnoza Saidova',r:'mod',f:'f2',ph:'+998 90 000 02 01',loc:'2-qavat · Networking zal sahnasi',path:[[853,590]],face:'s',
+ {n:'B01',r:'mod',f:'f2',loc:'2-qavat · Networking zal sahnasi',path:[[853,590]],face:'s',
   d:['Tadbirni olib boradi','Spikerlarni taqdim etadi','Vaqtni nazorat qiladi']},
- {n:'Otabek Qodirov',r:'tech',f:'f2',ph:'+998 90 000 02 02',loc:'2-qavat · Zal orqasi',path:[[853,1112]],face:'n',
+ {n:'B02',r:'tech',f:'f2',loc:'2-qavat · Zal orqasi',path:[[853,1112]],face:'n',
   d:['Ovoz, mikrofon va proyektor','Video yozuv']},
- {n:'Feruza Abdullayeva',r:'coord',f:'f2',ph:'+998 90 000 02 03',loc:'2-qavat · Hamkorlar stendlari',path:[[320,1150],[1360,1150]],
+ {n:'B03',r:'coord',f:'f2',loc:'2-qavat · Hamkorlar stendlari',path:[[320,1150],[1360,1150]],
   d:['2-qavat hamkorlari bilan ishlaydi','Davlat agentliklari stendlarini muvofiqlashtiradi']},
- {n:'Sherzod Rustamov',r:'vol',f:'f2',ph:'+998 90 000 02 04',loc:'2-qavat · Networking zona',path:[[532,580],[532,1060]],
+ {n:'B04',r:'vol',f:'f2',loc:'2-qavat · Networking zona',path:[[532,580],[532,1060]],
   d:['Networking ishtirokchilariga yordam','O‘rindiqlarga joylashtiradi']},
- {n:'Madina Olimova',r:'cater',f:'f2',ph:'+998 90 000 02 05',loc:'2-qavat · Kofe-breyk',path:[[646,300]],face:'s',
+ {n:'B05',r:'cater',f:'f2',loc:'2-qavat · Kofe-breyk',path:[[646,300]],face:'s',
   d:['Kofe-breyk stolini boshqaradi','Suv va choy bilan ta’minlaydi']},
- {n:'Laylo Tursunova',r:'media',f:'f2',ph:'+998 90 000 02 06',loc:'2-qavat · Butun qavat',path:[[1480,520],[1480,1020]],
+ {n:'B06',r:'media',f:'f2',loc:'2-qavat · Butun qavat',path:[[1480,520],[1480,1020]],
   d:['Foto va video suratga oladi','Ijtimoiy tarmoqlar uchun kontent']},
- {n:'Davron Yo‘ldoshev',r:'sec',f:'f2',ph:'+998 90 000 02 07',loc:'2-qavat · Zinapoya',path:[[220,1080]],face:'n',
+ {n:'B07',r:'sec',f:'f2',loc:'2-qavat · Zinapoya',path:[[220,1080]],face:'n',
   d:['2-qavatda tartibni saqlaydi','Zinapoyada oqimni boshqaradi']}
 ];
 
@@ -340,7 +382,7 @@ STAFF.forEach(makePerson);
 
 function animPeople(dt,time){
  for(const p of people){
-  if(!floors[p.st.f].visible)continue;
+  if(!floors[p.st.f].visible||!p.g.visible)continue;
   p.t+=dt;
   const walking=p.path.length>1&&!p.paused;
   if(walking){
@@ -366,48 +408,113 @@ function swing(p,k,time){const s=Math.sin(p.t*7)*0.55*k;p.legs[0].rotation.x=s;p
 /* ============ UI ============ */
 const $=id=>document.getElementById(id);
 let curFloor='f1',selected=null,roleFilter=new Set(Object.keys(ROLES)),query='';
-const phoneSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tel=p=>p.replace(/\s/g,'');
 
 // tags
-const tagEls=people.map(p=>{const r=ROLES[p.st.r];const el=document.createElement('div');el.className='tag';el.style.setProperty('--rc',r.c);el.innerHTML=`<i>${r.e}</i>${esc(p.st.n.split(' ')[0])}`;el.onclick=e=>{e.stopPropagation();select(p,true)};$('tags').appendChild(el);return el});
+const tagEls=people.map(p=>{const r=ROLES[p.st.r];const el=document.createElement('button');el.className='tag';el.setAttribute('aria-label',p.st.n+' · '+r.n);el.style.setProperty('--rc',r.c);el.innerHTML=`<i>${r.e}</i>${esc(p.st.n.split(' ')[0])}`;el.onclick=e=>{e.stopPropagation();select(p,true)};$('tags').appendChild(el);return el});
 
-function visibleList(){return people.filter(p=>p.st.f===curFloor&&roleFilter.has(p.st.r)&&(!query||(p.st.n+' '+ROLES[p.st.r].n+' '+p.st.loc).toLowerCase().includes(query)))}
-function renderRoles(){const used=[...new Set(people.filter(p=>p.st.f===curFloor).map(p=>p.st.r))];
- $('roles').innerHTML=used.map(k=>`<button class="rc${roleFilter.has(k)?' on':''}" data-r="${k}"><i style="background:${ROLES[k].c}"></i>${ROLES[k].n}</button>`).join('')}
-function renderList(){const ps=visibleList();$('cnt').textContent='· '+ps.length;
- $('list').innerHTML=ps.map(p=>{const r=ROLES[p.st.r];return `<li data-i="${p.idx}" class="${p===selected?'sel':''}"><span class="av" style="background:${r.c}26">${r.e}</span><span><b>${esc(p.st.n)}</b><small>${r.n} · ${esc(p.st.loc.split('· ')[1]||p.st.loc)}</small></span><a class="call" href="tel:${tel(p.st.ph)}" onclick="event.stopPropagation()" aria-label="Qo‘ng‘iroq">${phoneSvg}</a></li>`}).join('')||'<li style="cursor:default;color:var(--mut)">Hech kim topilmadi</li>'}
-function renderCard(){const p=selected;if(!p){$('card').classList.remove('open');return}
- const r=ROLES[p.st.r];$('card').style.setProperty('--rc',r.c);
- $('cardIn').innerHTML=`<div class="ch" style="--rc:${r.c}"><div class="big">${r.e}</div><div><h3>${esc(p.st.n)}</h3><span class="role" style="color:${r.c}">${r.n}</span></div></div>
+function norm(value){
+ return value.trim().toLowerCase().replace(/[‘’ʻʼ`']/g,"'");
+}
+function matches(p){
+ const st=p.st;
+ return st.f===curFloor && roleFilter.has(st.r) &&
+   (!query || norm([st.n,ROLES[st.r].n,st.loc].join(' ')).includes(query));
+}
+function renderRoles(){
+ const used=[...new Set(people.filter(p=>p.st.f===curFloor).map(p=>p.st.r))];
+ $('roles').innerHTML=used.map(k=>{
+  const active=roleFilter.has(k);
+  return `<button class="rc${active?' on':''}" aria-pressed="${active}" data-r="${k}"><i style="background:${ROLES[k].c}"></i>${esc(ROLES[k].n)}</button>`;
+ }).join('');
+}
+function renderList(){
+ for(const p of people) p.g.visible=matches(p);
+ const ps=people.filter(p=>p.g.visible);
+ $('cnt').textContent='· '+ps.length;
+ $('list').innerHTML=ps.map(p=>{
+  const r=ROLES[p.st.r];
+  return `<li class="${p===selected?'sel':''}"><button class="person" data-i="${p.idx}"><span class="av" style="background:${r.c}26">${r.e}</span><span><b>${esc(p.st.n)} · ${esc(r.n)}</b><small>${esc(p.st.loc)}</small></span></button></li>`;
+ }).join('') || '<li id="empty">Hech kim topilmadi. Qidiruv yoki filtrni o‘zgartiring.</li>';
+}
+const tour=['A02','A07','B01','B05'];
+let step=-1;
+function renderCard(){
+ const p=selected;
+ $('tourNav').hidden=step<0 || !p;
+ if(!p){$('card').classList.remove('open');return}
+ const r=ROLES[p.st.r];
+ $('card').style.setProperty('--rc',r.c);
+ $('cardIn').innerHTML=`<div class="ch" style="--rc:${r.c}"><div class="big">${r.e}</div><div><h3>${esc(p.st.n)}</h3><span class="role" style="color:${r.c}">${esc(r.n)}</span></div></div>
  <div class="cb">
-  <div class="row"><span class="ic">📞</span><div><small>Telefon</small><b>${esc(p.st.ph)}</b></div></div>
   <div class="row"><span class="ic">📍</span><div><small>Joyi</small><b>${esc(p.st.loc)}</b></div></div>
-  <div class="row"><span class="ic">🕘</span><div><small>Ish vaqti</small><b>08:30 – 18:00</b></div></div>
-  <div class="row"><span class="ic">✅</span><div><small>Vazifalari</small><ul>${p.st.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-  <div class="acts"><a class="call2" href="tel:${tel(p.st.ph)}">${phoneSvg.replace('<svg','<svg width="18" height="18"')} Qo‘ng‘iroq</a><button class="copy" id="cp">Raqamni nusxalash</button></div>
-  <p class="note">Ism va raqamlar namuna — haqiqiy ma’lumot bilan almashtiring</p>
+  <div class="row"><span class="ic">✓</span><div><small>Vazifalari</small><ul>${p.st.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <p class="note">Demo · Harakatlar oldindan belgilangan. Jonli GPS ishlatilmaydi.</p>
  </div>`;
- $('cp').onclick=()=>{const v=p.st.ph;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{$('cp').textContent='Nusxalandi ✓'},()=>{$('cp').textContent=v})};
- $('card').classList.add('open')}
-function select(p,fly){
+ if(step>=0){
+  $('tourStep').textContent='Demo · '+(step+1)+' / '+tour.length;
+  $('next').textContent=step===tour.length-1?'Yakunlash':'Keyingi joy →';
+ }
+ $('card').classList.add('open');
+ $('card').scrollTop=0;
+}
+function resetFilters(){
+ roleFilter=new Set(Object.keys(ROLES));
+ query='';$('q').value='';
+}
+function visit(i){
+ const p=people.find(x=>x.st.n===tour[i]);
+ if(!p){closeCard();return}
+ setFloor(p.st.f,false);
+ select(p,true,i);
+}
+function closeCard(){
+ if(!selected)return;
+ const guided=step>=0;
+ select(null);
+ home();
+ if(guided)$('demo').focus();
+}
+$('demo').onclick=()=>visit(0);
+$('next').onclick=()=>visit(step+1);
+$('teamClose').onclick=()=>$('team').classList.remove('open');
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if($('team').classList.contains('open')) $('team').classList.remove('open');
+  else closeCard();
+ }
+});
+function select(p,fly,tourStep=-1){
+ if(p&&p.st.f!==curFloor)setFloor(p.st.f,false);
+ step=tourStep;
  if(selected)selected.paused=false;
  selected=p;
- if(p){p.paused=true;if(p.st.f!==curFloor)setFloor(p.st.f,false);
+ if(p){p.paused=true;
   if(fly){const v=p.g.position;const dir=camera.position.clone().sub(controls.target);dir.y=0;if(dir.lengthSq()<1)dir.set(0,0,1);dir.normalize().multiplyScalar(11);flyTo(new THREE.Vector3(v.x+dir.x,12,v.z+dir.z),new THREE.Vector3(v.x,1,v.z))}
   if(innerWidth<=820)$('team').classList.remove('open')}
  tagEls.forEach((e,i)=>e.classList.toggle('sel',people[i]===p));
  renderCard();renderList()}
-function setFloor(f,fly=true){curFloor=f;Object.entries(floors).forEach(([k,g])=>g.visible=k===f);
- document.querySelectorAll('#floors button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
- if(selected&&selected.st.f!==f){selected.paused=false;selected=null;renderCard()}
- renderRoles();renderList();if(fly)home()}
+function setFloor(f,fly=true){
+ if(selected){selected.paused=false;selected=null}
+ step=-1;
+ tagEls.forEach(el=>el.classList.remove('sel'));
+ renderCard();
+ curFloor=f;
+ resetFilters();
+ Object.entries(floors).forEach(([k,g])=>g.visible=k===f);
+ document.querySelectorAll('#floors button').forEach(b=>{
+  const active=b.dataset.f===f;
+  b.classList.toggle('on',active);
+  b.setAttribute('aria-pressed',String(active));
+ });
+ renderRoles();renderList();
+ if(fly)home();
+}
 const isMob=()=>innerWidth<=820;
 const vo={x:0,y:0,tx:0,ty:0};
-function targetOffset(){vo.tx=isMob()?0:-162;vo.ty=(isMob()&&selected)?Math.round(innerHeight*0.24):0}
+function targetOffset(){vo.tx=isMob()?0:selected?20:-162;vo.ty=(isMob()&&selected)?Math.round(innerHeight*0.25):0}
 function home(){const mob=isMob();const pol=0.62;
- const aw=mob?innerWidth:innerWidth-324,ah=innerHeight-(mob?140:90);
+ const aw=mob?innerWidth:innerWidth-324,ah=Math.max(150,innerHeight-(mob?140:90));
  const vf=THREE.MathUtils.degToRad(camera.fov),hf=2*Math.atan(Math.tan(vf/2)*aw/ah);
  const Sh=mob?D+4:W+4,Sv=mob?W+4:D+4;
  const dist=Math.max((Sh/2)/Math.tan(hf/2),(Sv/2)*Math.cos(pol)/Math.tan(vf/2)+Sv/2*Math.sin(pol))*1.02+6;
@@ -420,10 +527,10 @@ $('floors').onclick=e=>{const b=e.target.closest('[data-f]');if(b)setFloor(b.dat
 $('roles').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;
  const used=[...new Set(people.filter(p=>p.st.f===curFloor).map(p=>p.st.r))];
  if(roleFilter.size===Object.keys(ROLES).length){roleFilter=new Set([k])}else if(roleFilter.has(k)){roleFilter.delete(k);if(!used.some(u=>roleFilter.has(u)))roleFilter=new Set(Object.keys(ROLES))}else roleFilter.add(k);
- renderRoles();renderList()};
-$('q').oninput=e=>{query=e.target.value.trim().toLowerCase();renderList()};
+ renderRoles();if(selected&&!matches(selected))closeCard();renderList()};
+$('q').oninput=e=>{query=norm(e.target.value);if(selected&&!matches(selected))closeCard();renderList()};
 $('list').onclick=e=>{const li=e.target.closest('[data-i]');if(li)select(people[+li.dataset.i],true)};
-$('x').onclick=()=>select(null);
+$('x').onclick=closeCard;
 $('teamBtn').onclick=()=>{$('team').classList.toggle('open')};
 
 /* picking */
@@ -431,20 +538,22 @@ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
 renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
  const r=renderer.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,camera);
- const hs=ray.intersectObjects(hitMeshes.filter(h=>h.userData.person.st.f===curFloor),false);
+ const hs=ray.intersectObjects(hitMeshes.filter(h=>h.userData.person.g.visible),false);
  if(hs.length)select(hs[0].object.userData.person,true);else if(innerWidth<=820)$('team').classList.remove('open')});
 
 /* camera fly */
 let fly=null;
-function flyTo(pos,tgt,dur=1.0){fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,t:0,dur}}
+function flyTo(pos,tgt,dur=1.0){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){fly=null;camera.position.copy(pos);controls.target.copy(tgt);return}
+ fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,t:0,dur}}
 
 /* tags projection */
 const v3=new THREE.Vector3();
 function updateTags(){const w=innerWidth,h=innerHeight;
- people.forEach((p,i)=>{const el=tagEls[i];const show=p.st.f===curFloor&&roleFilter.has(p.st.r);
+ people.forEach((p,i)=>{const el=tagEls[i];const show=p.g.visible;
   if(!show){el.classList.add('hide');return}
   p.g.getWorldPosition(v3);v3.y+=2.05;v3.project(camera);
-  if(v3.z>1){el.classList.add('hide');return}
+  if(v3.z>1||v3.z< -1||Math.abs(v3.x)>1||Math.abs(v3.y)>1){el.classList.add('hide');return}
   el.classList.remove('hide');const x=(v3.x*.5+.5)*w,y=(-v3.y*.5+.5)*h;
   el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)${p===selected?' scale(1.08)':''}`})}
 
@@ -458,7 +567,9 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),0
  targetOffset();if(Math.abs(vo.tx-vo.x)>0.5||Math.abs(vo.ty-vo.y)>0.5){vo.x+=(vo.tx-vo.x)*Math.min(1,dt*6);vo.y+=(vo.ty-vo.y)*Math.min(1,dt*6);applyVO()}
  animPeople(dt,time);controls.update();renderer.render(scene,camera);updateTags()}
 camera.position.set(0,90,80);controls.target.set(0,0,1);
-setFloor('f1');loop();
+setFloor('f1');
+if(new URLSearchParams(location.search).get('demo')==='1')visit(0);
+loop();
 setTimeout(()=>$('load').remove(),300);
 
 /* Telegram Mini App */
