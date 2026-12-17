@@ -1,0 +1,1589 @@
+{
+  "version": 1,
+  "id": "forum",
+  "name": "Forum 3D",
+  "venue": "Yoshlar ijod saroyi",
+  "floors": [
+    {
+      "id": "f1",
+      "name": "1-qavat",
+      "width": 64,
+      "depth": 44,
+      "theme": "stone",
+      "stands": [
+        {
+          "label": "English Life",
+          "x": 23.364,
+          "y": 12.08,
+          "width": 2.9,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "Millat Umidi",
+          "x": 26.492,
+          "y": 12.08,
+          "width": 2.9,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "Sarbon Universiteti",
+          "x": 29.62,
+          "y": 12.08,
+          "width": 2.9,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "Webster University",
+          "x": 32.748,
+          "y": 12.08,
+          "width": 2.9,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "Turin Politexnika",
+          "x": 35.876,
+          "y": 12.08,
+          "width": 2.9,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "CAU",
+          "x": 39.004,
+          "y": 12.08,
+          "width": 2.9,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "Blitz",
+          "x": 20.032,
+          "y": 14.562,
+          "width": 2.2,
+          "depth": 1.1,
+          "angle": 90,
+          "gold": true
+        },
+        {
+          "label": "Najot Ta’lim",
+          "x": 20.032,
+          "y": 16.942,
+          "width": 2.2,
+          "depth": 1.1,
+          "angle": 90,
+          "gold": true
+        },
+        {
+          "label": "Innovative Centre",
+          "x": 20.032,
+          "y": 19.322,
+          "width": 2.2,
+          "depth": 1.1,
+          "angle": 90,
+          "gold": false
+        },
+        {
+          "label": "Bildung & Beruf",
+          "x": 20.032,
+          "y": 21.702,
+          "width": 2.2,
+          "depth": 1.1,
+          "angle": 90,
+          "gold": true
+        },
+        {
+          "label": "Polyglot",
+          "x": 27.002,
+          "y": 16.942,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "MAAB Innovation",
+          "x": 29.926,
+          "y": 16.942,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "Thompson School",
+          "x": 32.85,
+          "y": 16.942,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "Cambridge LC",
+          "x": 35.774,
+          "y": 16.942,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "SOF·ILM",
+          "x": 27.002,
+          "y": 19.322,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "Result",
+          "x": 29.926,
+          "y": 19.322,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "BIR Group",
+          "x": 32.85,
+          "y": 19.322,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "Everest",
+          "x": 35.774,
+          "y": 19.322,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "IELTS Zone",
+          "x": 24.18,
+          "y": 24.218,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": false
+        },
+        {
+          "label": "Ilm markazi",
+          "x": 27.138,
+          "y": 24.218,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "Mendeleyev",
+          "x": 30.096,
+          "y": 24.218,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "StudyIn",
+          "x": 33.054,
+          "y": 24.218,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "Topex",
+          "x": 36.012,
+          "y": 24.218,
+          "width": 2.8,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "eduLime",
+          "x": 17.482,
+          "y": 27.652,
+          "width": 2.4,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "Pro Sales",
+          "x": 19.998,
+          "y": 27.652,
+          "width": 2.4,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        },
+        {
+          "label": "Tajman",
+          "x": 22.514,
+          "y": 27.652,
+          "width": 2.4,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "IT CUP",
+          "x": 4.052,
+          "y": 29.93,
+          "width": 3.2,
+          "depth": 1.2,
+          "angle": 90,
+          "gold": true
+        },
+        {
+          "label": "BTech",
+          "x": 4.052,
+          "y": 33.432,
+          "width": 3.2,
+          "depth": 1.2,
+          "angle": 90,
+          "gold": false
+        },
+        {
+          "label": "modme",
+          "x": 6.908,
+          "y": 37.07,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 170.26,
+          "gold": false
+        },
+        {
+          "label": "Edu tizim",
+          "x": 9.628,
+          "y": 37.614,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 170.26,
+          "gold": false
+        },
+        {
+          "label": "Test In",
+          "x": 12.348,
+          "y": 38.158,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 170.26,
+          "gold": true
+        },
+        {
+          "label": "SoffCRM",
+          "x": 15.068,
+          "y": 38.702,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 170.26,
+          "gold": false
+        },
+        {
+          "label": "Ustoz Akademiyasi",
+          "x": 22.174,
+          "y": 39.178,
+          "width": 2.6,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "Horion",
+          "x": 41.418,
+          "y": 39.518,
+          "width": 2.6,
+          "depth": 1.1,
+          "angle": 180,
+          "gold": true
+        },
+        {
+          "label": "Mockchi",
+          "x": 46.008,
+          "y": 38.668,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 188.021,
+          "gold": false
+        },
+        {
+          "label": "Brrauf Mebel",
+          "x": 48.83,
+          "y": 38.294,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 188.021,
+          "gold": true
+        },
+        {
+          "label": "Neotouch",
+          "x": 51.652,
+          "y": 37.92,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 188.021,
+          "gold": true
+        },
+        {
+          "label": "ITLine",
+          "x": 54.474,
+          "y": 37.546,
+          "width": 2.7,
+          "depth": 1.1,
+          "angle": 188.021,
+          "gold": false
+        },
+        {
+          "label": "Al Muamalat",
+          "x": 59.982,
+          "y": 31.8,
+          "width": 3.4,
+          "depth": 1.2,
+          "angle": -90,
+          "gold": false
+        },
+        {
+          "label": "TimePay",
+          "x": 59.982,
+          "y": 35.2,
+          "width": 3.4,
+          "depth": 1.2,
+          "angle": -90,
+          "gold": true
+        },
+        {
+          "label": "BoostU",
+          "x": 49.408,
+          "y": 27.55,
+          "width": 2.4,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": true
+        }
+      ],
+      "objects": [
+        {
+          "type": "wall",
+          "from": [18.06, 10.21],
+          "to": [44.41, 10.21],
+          "height": 3.2
+        },
+        {
+          "type": "wall",
+          "from": [18.06, 10.21],
+          "to": [18.06, 26.02],
+          "height": 3.2
+        },
+        {
+          "type": "wall",
+          "from": [44.41, 10.21],
+          "to": [44.41, 26.02],
+          "height": 3.2
+        },
+        {
+          "type": "box",
+          "x": 29.025,
+          "y": 26.36,
+          "width": 21.25,
+          "height": 3.2,
+          "depth": 0.5,
+          "material": "dark",
+          "bottom": 0
+        },
+        {
+          "type": "wall",
+          "from": [13.232, 9.36],
+          "to": [13.232, 26.02],
+          "height": 3.2
+        },
+        {
+          "type": "wall",
+          "from": [48.66, 10.21],
+          "to": [48.66, 26.02],
+          "height": 3.2
+        },
+        {
+          "type": "wall",
+          "from": [49, 6.13],
+          "to": [63.28, 6.13],
+          "height": 3.2
+        },
+        {
+          "type": "wall",
+          "from": [49, 6.13],
+          "to": [49, 25.68],
+          "height": 3.2
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 7.83],
+          "to": [54.372, 7.83],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 11.672],
+          "to": [54.372, 11.672],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [54.372, 7.83],
+          "to": [54.372, 11.672],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 7.83],
+          "to": [50.53, 9.03],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 10.472],
+          "to": [50.53, 11.672],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 7.83],
+          "to": [59.54, 7.83],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 11.672],
+          "to": [59.54, 11.672],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [59.54, 7.83],
+          "to": [59.54, 11.672],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 7.83],
+          "to": [55.698, 9.03],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 10.472],
+          "to": [55.698, 11.672],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 13.508],
+          "to": [54.372, 13.508],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 17.35],
+          "to": [54.372, 17.35],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [54.372, 13.508],
+          "to": [54.372, 17.35],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 13.508],
+          "to": [50.53, 14.708],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 16.15],
+          "to": [50.53, 17.35],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 13.508],
+          "to": [59.54, 13.508],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 17.35],
+          "to": [59.54, 17.35],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [59.54, 13.508],
+          "to": [59.54, 17.35],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 13.508],
+          "to": [55.698, 14.708],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 16.15],
+          "to": [55.698, 17.35],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 19.118],
+          "to": [54.372, 19.118],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 22.96],
+          "to": [54.372, 22.96],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [54.372, 19.118],
+          "to": [54.372, 22.96],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 19.118],
+          "to": [50.53, 20.318],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [50.53, 21.76],
+          "to": [50.53, 22.96],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 19.118],
+          "to": [59.54, 19.118],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 22.96],
+          "to": [59.54, 22.96],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [59.54, 19.118],
+          "to": [59.54, 22.96],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 19.118],
+          "to": [55.698, 20.318],
+          "height": 2.6
+        },
+        {
+          "type": "wall",
+          "from": [55.698, 21.76],
+          "to": [55.698, 22.96],
+          "height": 2.6
+        },
+        {
+          "type": "box",
+          "x": 31.354,
+          "y": 27.89,
+          "width": 9.6,
+          "height": 2.2,
+          "depth": 0.3,
+          "material": "screen",
+          "bottom": 1.5
+        },
+        {
+          "type": "box",
+          "x": 31.184,
+          "y": 29.93,
+          "width": 9.2,
+          "height": 1.05,
+          "depth": 1,
+          "material": "rose",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 31.184,
+          "y": 29.93,
+          "width": 9.3,
+          "height": 0.06,
+          "depth": 1.1,
+          "material": "wood",
+          "bottom": 1.04
+        },
+        {
+          "type": "column",
+          "x": 24.656,
+          "y": 40.538,
+          "height": 3.4,
+          "radius": 0.55
+        },
+        {
+          "type": "column",
+          "x": 38.528,
+          "y": 40.538,
+          "height": 3.4,
+          "radius": 0.55
+        },
+        {
+          "type": "stairs",
+          "x": 15.544,
+          "y": 24.15,
+          "width": 2.3,
+          "depth": 8
+        },
+        {
+          "type": "stairs",
+          "x": 46.96,
+          "y": 20.818,
+          "width": 2.6,
+          "depth": 8.6
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "2-qavat",
+      "width": 64,
+      "depth": 44,
+      "theme": "navy",
+      "stands": [
+        {
+          "label": "IBRAT",
+          "x": 5.337,
+          "y": 10.587,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 12.892,
+          "gold": false
+        },
+        {
+          "label": "Ustoz AI",
+          "x": 8.17,
+          "y": 9.92,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 12.892,
+          "gold": false
+        },
+        {
+          "label": "Mutolaa",
+          "x": 11.003,
+          "y": 9.253,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 12.892,
+          "gold": false
+        },
+        {
+          "label": "Top Coach",
+          "x": 13.837,
+          "y": 8.587,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 12.892,
+          "gold": false
+        },
+        {
+          "label": "UzCombinator",
+          "x": 16.67,
+          "y": 7.92,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 12.892,
+          "gold": false
+        },
+        {
+          "label": "Ko‘mak",
+          "x": 19.503,
+          "y": 7.253,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 12.892,
+          "gold": false
+        },
+        {
+          "label": "British Council",
+          "x": 27.168,
+          "y": 6.24,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "SAT Club",
+          "x": 30.064,
+          "y": 6.24,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "Edu Zone",
+          "x": 32.96,
+          "y": 6.24,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "Hamkor",
+          "x": 35.856,
+          "y": 6.24,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "漢學 Hanxue",
+          "x": 38.752,
+          "y": 6.24,
+          "width": 3,
+          "depth": 1.1,
+          "angle": 0,
+          "gold": false
+        },
+        {
+          "label": "Schoolify",
+          "x": 44.37,
+          "y": 7.253,
+          "width": 3,
+          "depth": 1.1,
+          "angle": -13.465,
+          "gold": false
+        },
+        {
+          "label": "UzChess",
+          "x": 47.27,
+          "y": 7.92,
+          "width": 3,
+          "depth": 1.1,
+          "angle": -13.465,
+          "gold": false
+        },
+        {
+          "label": "Hamkor",
+          "x": 50.17,
+          "y": 8.587,
+          "width": 3,
+          "depth": 1.1,
+          "angle": -13.465,
+          "gold": false
+        },
+        {
+          "label": "Yoshlar Ventures",
+          "x": 53.07,
+          "y": 9.253,
+          "width": 3,
+          "depth": 1.1,
+          "angle": -13.465,
+          "gold": false
+        },
+        {
+          "label": "Hamkor (agentlik)",
+          "x": 55.97,
+          "y": 9.92,
+          "width": 3,
+          "depth": 1.1,
+          "angle": -13.465,
+          "gold": false
+        },
+        {
+          "label": "Yonda",
+          "x": 58.87,
+          "y": 10.587,
+          "width": 3,
+          "depth": 1.1,
+          "angle": -13.465,
+          "gold": false
+        },
+        {
+          "label": "Yoshlar ishlari agentligi",
+          "x": 3.12,
+          "y": 19.68,
+          "width": 5.4,
+          "depth": 1.2,
+          "angle": 90,
+          "gold": false
+        },
+        {
+          "label": "Kasbiy ta’lim agentligi",
+          "x": 3.12,
+          "y": 25.4,
+          "width": 5.4,
+          "depth": 1.2,
+          "angle": 90,
+          "gold": false
+        },
+        {
+          "label": "UzSAMA",
+          "x": 3.12,
+          "y": 31.12,
+          "width": 5.4,
+          "depth": 1.2,
+          "angle": 90,
+          "gold": false
+        },
+        {
+          "label": "Sportni rivojlantirish vazirligi",
+          "x": 60.92,
+          "y": 19.36,
+          "width": 5.4,
+          "depth": 1.2,
+          "angle": -90,
+          "gold": false
+        },
+        {
+          "label": "Milliy tiklanish DP",
+          "x": 60.92,
+          "y": 25.08,
+          "width": 5.4,
+          "depth": 1.2,
+          "angle": -90,
+          "gold": false
+        },
+        {
+          "label": "Migratsiya agentligi",
+          "x": 60.92,
+          "y": 30.8,
+          "width": 5.4,
+          "depth": 1.2,
+          "angle": -90,
+          "gold": false
+        }
+      ],
+      "objects": [
+        {
+          "type": "box",
+          "x": 32.56,
+          "y": 28.24,
+          "width": 22.32,
+          "height": 0.04,
+          "depth": 22.08,
+          "material": "carpet",
+          "bottom": 0.05
+        },
+        {
+          "type": "box",
+          "x": 33.04,
+          "y": 16.96,
+          "width": 18,
+          "height": 2.6,
+          "depth": 0.25,
+          "material": "screen",
+          "bottom": 0.7
+        },
+        {
+          "type": "box",
+          "x": 33.36,
+          "y": 15.84,
+          "width": 22.4,
+          "height": 1,
+          "depth": 0.35,
+          "material": "white",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 21.04,
+          "y": 22.72,
+          "width": 0.5,
+          "height": 2.4,
+          "depth": 11,
+          "material": "wood",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 44.32,
+          "y": 22.72,
+          "width": 0.5,
+          "height": 2.4,
+          "depth": 11,
+          "material": "wood",
+          "bottom": 0
+        },
+        {
+          "type": "seats",
+          "points": [
+            [24, 20.2],
+            [25.75, 20.2],
+            [27.5, 20.2],
+            [29.25, 20.2],
+            [31, 20.2],
+            [32.75, 20.2],
+            [34.5, 20.2],
+            [36.25, 20.2],
+            [38, 20.2],
+            [39.75, 20.2],
+            [24, 21.95],
+            [25.75, 21.95],
+            [27.5, 21.95],
+            [29.25, 21.95],
+            [31, 21.95],
+            [32.75, 21.95],
+            [34.5, 21.95],
+            [36.25, 21.95],
+            [38, 21.95],
+            [39.75, 21.95],
+            [24, 23.7],
+            [25.75, 23.7],
+            [27.5, 23.7],
+            [29.25, 23.7],
+            [31, 23.7],
+            [32.75, 23.7],
+            [34.5, 23.7],
+            [36.25, 23.7],
+            [38, 23.7],
+            [39.75, 23.7],
+            [24, 25.45],
+            [25.75, 25.45],
+            [27.5, 25.45],
+            [29.25, 25.45],
+            [31, 25.45],
+            [32.75, 25.45],
+            [34.5, 25.45],
+            [36.25, 25.45],
+            [38, 25.45],
+            [39.75, 25.45],
+            [24, 27.2],
+            [25.75, 27.2],
+            [27.5, 27.2],
+            [29.25, 27.2],
+            [31, 27.2],
+            [32.75, 27.2],
+            [34.5, 27.2],
+            [36.25, 27.2],
+            [38, 27.2],
+            [39.75, 27.2],
+            [24, 28.95],
+            [25.75, 28.95],
+            [27.5, 28.95],
+            [29.25, 28.95],
+            [31, 28.95],
+            [32.75, 28.95],
+            [34.5, 28.95],
+            [36.25, 28.95],
+            [38, 28.95],
+            [39.75, 28.95],
+            [24, 30.7],
+            [25.75, 30.7],
+            [27.5, 30.7],
+            [29.25, 30.7],
+            [31, 30.7],
+            [32.75, 30.7],
+            [34.5, 30.7],
+            [36.25, 30.7],
+            [38, 30.7],
+            [39.75, 30.7],
+            [24, 32.45],
+            [25.75, 32.45],
+            [27.5, 32.45],
+            [29.25, 32.45],
+            [31, 32.45],
+            [32.75, 32.45],
+            [34.5, 32.45],
+            [36.25, 32.45],
+            [38, 32.45],
+            [39.75, 32.45],
+            [24, 34.2],
+            [25.75, 34.2],
+            [27.5, 34.2],
+            [29.25, 34.2],
+            [31, 34.2],
+            [32.75, 34.2],
+            [34.5, 34.2],
+            [36.25, 34.2],
+            [38, 34.2],
+            [39.75, 34.2],
+            [24, 35.95],
+            [25.75, 35.95],
+            [27.5, 35.95],
+            [29.25, 35.95],
+            [31, 35.95],
+            [32.75, 35.95],
+            [34.5, 35.95],
+            [36.25, 35.95],
+            [38, 35.95],
+            [39.75, 35.95],
+            [9.32, 17.72],
+            [9.32, 19.12],
+            [9.32, 20.52],
+            [9.32, 21.92],
+            [9.32, 23.32],
+            [9.32, 28.92],
+            [9.32, 31.72],
+            [9.32, 33.12],
+            [10.72, 17.72],
+            [10.72, 23.32],
+            [10.72, 24.72],
+            [10.72, 27.52],
+            [10.72, 28.92],
+            [10.72, 30.32],
+            [10.72, 31.72],
+            [10.72, 33.12],
+            [10.72, 34.52],
+            [12.12, 16.32],
+            [12.12, 19.12],
+            [12.12, 20.52],
+            [12.12, 21.92],
+            [12.12, 24.72],
+            [12.12, 26.12],
+            [12.12, 27.52],
+            [12.12, 28.92],
+            [12.12, 30.32],
+            [12.12, 33.12],
+            [12.12, 34.52],
+            [13.52, 17.72],
+            [13.52, 19.12],
+            [13.52, 20.52],
+            [13.52, 21.92],
+            [13.52, 23.32],
+            [13.52, 24.72],
+            [13.52, 26.12],
+            [13.52, 27.52],
+            [13.52, 28.92],
+            [13.52, 30.32],
+            [13.52, 31.72],
+            [13.52, 34.52],
+            [14.92, 16.32],
+            [14.92, 17.72],
+            [14.92, 19.12],
+            [14.92, 21.92],
+            [14.92, 23.32],
+            [14.92, 24.72],
+            [14.92, 26.12],
+            [14.92, 27.52],
+            [14.92, 28.92],
+            [14.92, 30.32],
+            [14.92, 31.72],
+            [14.92, 33.12],
+            [14.92, 34.52],
+            [16.32, 16.32],
+            [16.32, 19.12],
+            [16.32, 20.52],
+            [16.32, 21.92],
+            [16.32, 23.32],
+            [16.32, 24.72],
+            [16.32, 27.52],
+            [16.32, 28.92],
+            [16.32, 30.32],
+            [16.32, 31.72],
+            [17.72, 16.32],
+            [17.72, 17.72],
+            [17.72, 19.12],
+            [17.72, 21.92],
+            [17.72, 23.32],
+            [17.72, 24.72],
+            [17.72, 26.12],
+            [17.72, 28.92],
+            [17.72, 30.32],
+            [17.72, 31.72],
+            [17.72, 33.12],
+            [17.72, 34.52],
+            [44.92, 12.72],
+            [44.92, 14.12],
+            [44.92, 15.52],
+            [44.92, 16.92],
+            [44.92, 18.32],
+            [44.92, 19.72],
+            [44.92, 21.12],
+            [44.92, 22.52],
+            [44.92, 23.92],
+            [44.92, 26.72],
+            [44.92, 28.12],
+            [44.92, 29.52],
+            [44.92, 30.92],
+            [44.92, 32.32],
+            [46.32, 12.72],
+            [46.32, 14.12],
+            [46.32, 15.52],
+            [46.32, 16.92],
+            [46.32, 18.32],
+            [46.32, 21.12],
+            [46.32, 22.52],
+            [46.32, 23.92],
+            [46.32, 26.72],
+            [46.32, 30.92],
+            [46.32, 32.32],
+            [47.72, 12.72],
+            [47.72, 14.12],
+            [47.72, 15.52],
+            [47.72, 16.92],
+            [47.72, 18.32],
+            [47.72, 23.92],
+            [47.72, 25.32],
+            [47.72, 26.72],
+            [47.72, 28.12],
+            [47.72, 29.52],
+            [47.72, 30.92],
+            [47.72, 32.32],
+            [49.12, 12.72],
+            [49.12, 14.12],
+            [49.12, 15.52],
+            [49.12, 16.92],
+            [49.12, 18.32],
+            [49.12, 19.72],
+            [49.12, 21.12],
+            [49.12, 22.52],
+            [49.12, 23.92],
+            [49.12, 25.32],
+            [49.12, 26.72],
+            [49.12, 28.12],
+            [49.12, 29.52],
+            [49.12, 30.92],
+            [49.12, 32.32],
+            [50.52, 12.72],
+            [50.52, 14.12],
+            [50.52, 15.52],
+            [50.52, 16.92],
+            [50.52, 19.72],
+            [50.52, 22.52],
+            [50.52, 23.92],
+            [50.52, 25.32],
+            [50.52, 26.72],
+            [50.52, 28.12],
+            [50.52, 29.52],
+            [50.52, 30.92],
+            [50.52, 32.32],
+            [51.92, 12.72],
+            [51.92, 14.12],
+            [51.92, 16.92],
+            [51.92, 18.32],
+            [51.92, 19.72],
+            [51.92, 21.12],
+            [51.92, 23.92],
+            [51.92, 25.32],
+            [51.92, 26.72],
+            [51.92, 28.12],
+            [51.92, 29.52],
+            [51.92, 32.32],
+            [53.32, 12.72],
+            [53.32, 14.12],
+            [53.32, 15.52],
+            [53.32, 16.92],
+            [53.32, 18.32],
+            [53.32, 19.72],
+            [53.32, 21.12],
+            [53.32, 22.52],
+            [53.32, 23.92],
+            [53.32, 25.32],
+            [53.32, 26.72],
+            [53.32, 28.12],
+            [53.32, 32.32],
+            [54.72, 12.72],
+            [54.72, 14.12],
+            [54.72, 15.52],
+            [54.72, 16.92],
+            [54.72, 18.32],
+            [54.72, 19.72],
+            [54.72, 21.12],
+            [54.72, 22.52],
+            [54.72, 23.92],
+            [54.72, 25.32],
+            [54.72, 28.12],
+            [54.72, 30.92]
+          ]
+        },
+        {
+          "type": "box",
+          "x": 24.76,
+          "y": 9.92,
+          "width": 3.32,
+          "height": 0.75,
+          "depth": 2.84,
+          "material": "table",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 24.76,
+          "y": 13,
+          "width": 3.32,
+          "height": 0.75,
+          "depth": 2.76,
+          "material": "table",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 40.76,
+          "y": 9.92,
+          "width": 3.32,
+          "height": 0.75,
+          "depth": 2.84,
+          "material": "table",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 40.76,
+          "y": 13,
+          "width": 3.32,
+          "height": 0.75,
+          "depth": 2.76,
+          "material": "table",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 13.42,
+          "y": 23.32,
+          "width": 3.6,
+          "height": 0.75,
+          "depth": 3.4,
+          "material": "table",
+          "bottom": 0
+        },
+        {
+          "type": "box",
+          "x": 13.42,
+          "y": 33.24,
+          "width": 3.6,
+          "height": 0.75,
+          "depth": 3.4,
+          "material": "table",
+          "bottom": 0
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "coord",
+      "name": "Koordinator",
+      "color": "#E3B341",
+      "icon": "⭐"
+    },
+    {
+      "id": "reg",
+      "name": "Ro‘yxatga olish",
+      "color": "#4F8CFF",
+      "icon": "📝"
+    },
+    {
+      "id": "tech",
+      "name": "Texnik",
+      "color": "#22D3EE",
+      "icon": "🎛️"
+    },
+    {
+      "id": "sec",
+      "name": "Xavfsizlik",
+      "color": "#F87171",
+      "icon": "🛡️"
+    },
+    {
+      "id": "host",
+      "name": "Kutib oluvchi",
+      "color": "#F472B6",
+      "icon": "🤝"
+    },
+    {
+      "id": "med",
+      "name": "Tibbiy yordam",
+      "color": "#4ADE80",
+      "icon": "⛑️"
+    },
+    {
+      "id": "mod",
+      "name": "Moderator",
+      "color": "#A78BFA",
+      "icon": "🎤"
+    },
+    {
+      "id": "vol",
+      "name": "Volontyor",
+      "color": "#FB923C",
+      "icon": "🧭"
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "color": "#2DD4BF",
+      "icon": "📸"
+    },
+    {
+      "id": "cater",
+      "name": "Kofe-breyk",
+      "color": "#D6A274",
+      "icon": "☕"
+    }
+  ],
+  "staff": [
+    {
+      "id": "A01",
+      "floor": "f1",
+      "role": "coord",
+      "location": "1-qavat · Asosiy foye",
+      "path": [
+        [12.28, 34.01],
+        [51.72, 34.01]
+      ],
+      "tasks": [
+        "Butun tadbir jarayonini boshqaradi",
+        "Muammolarni tezkor hal qiladi",
+        "Barcha jamoa bilan aloqada"
+      ]
+    },
+    {
+      "id": "A02",
+      "floor": "f1",
+      "role": "reg",
+      "location": "1-qavat · Ro‘yxatga olish stoli",
+      "path": [
+        [28.6, 28.978]
+      ],
+      "tasks": [
+        "Mehmonlarni ro‘yxatdan o‘tkazadi",
+        "Beyjik va tarqatma materiallar beradi"
+      ]
+    },
+    {
+      "id": "A03",
+      "floor": "f1",
+      "role": "reg",
+      "location": "1-qavat · Ro‘yxatga olish stoli",
+      "path": [
+        [33.768, 28.978]
+      ],
+      "tasks": [
+        "QR-kod orqali ro‘yxatni tekshiradi",
+        "Hamkorlar ro‘yxatini yuritadi"
+      ]
+    },
+    {
+      "id": "A04",
+      "floor": "f1",
+      "role": "tech",
+      "location": "1-qavat · LED ekran",
+      "path": [
+        [38.29, 27.55]
+      ],
+      "tasks": [
+        "LED ekran va ovoz tizimi",
+        "Taqdimotlarni ishga tushiradi"
+      ]
+    },
+    {
+      "id": "A05",
+      "floor": "f1",
+      "role": "sec",
+      "location": "1-qavat · Asosiy kirish",
+      "path": [
+        [34.04, 41.218]
+      ],
+      "tasks": [
+        "Kirishda tartibni saqlaydi",
+        "Favqulodda holatda evakuatsiyani boshqaradi"
+      ]
+    },
+    {
+      "id": "A06",
+      "floor": "f1",
+      "role": "host",
+      "location": "1-qavat · Kirish",
+      "path": [
+        [28.6, 40.13],
+        [21.8, 37.07]
+      ],
+      "tasks": [
+        "Mehmonlarni kutib oladi",
+        "Yo‘l ko‘rsatadi va savollarga javob beradi"
+      ]
+    },
+    {
+      "id": "A07",
+      "floor": "f1",
+      "role": "coord",
+      "location": "1-qavat · GOLD hamkorlar zali",
+      "path": [
+        [22.48, 21.77],
+        [40.84, 21.77]
+      ],
+      "tasks": [
+        "GOLD hamkorlar bilan ishlaydi",
+        "Stendlar tayyorligini nazorat qiladi"
+      ]
+    },
+    {
+      "id": "A08",
+      "floor": "f1",
+      "role": "vol",
+      "location": "1-qavat · Xonalar bloki",
+      "path": [
+        [50.36, 26.53]
+      ],
+      "tasks": [
+        "Xonalar blokiga mas’ul",
+        "Xonalarni ochib-yopadi"
+      ]
+    },
+    {
+      "id": "A09",
+      "floor": "f1",
+      "role": "vol",
+      "location": "1-qavat · Zinapoya (chap)",
+      "path": [
+        [17.72, 28.57]
+      ],
+      "tasks": [
+        "2-qavatga yo‘naltiradi",
+        "Navbatni tartibga soladi"
+      ]
+    },
+    {
+      "id": "A10",
+      "floor": "f1",
+      "role": "med",
+      "location": "1-qavat · Tibbiy punkt",
+      "path": [
+        [9.56, 32.31]
+      ],
+      "tasks": [
+        "Birinchi tibbiy yordam",
+        "Aptechka va suv bilan ta’minlaydi"
+      ]
+    },
+    {
+      "id": "B01",
+      "floor": "f2",
+      "role": "mod",
+      "location": "2-qavat · Networking zal sahnasi",
+      "path": [
+        [33.04, 19.12]
+      ],
+      "tasks": [
+        "Tadbirni olib boradi",
+        "Spikerlarni taqdim etadi",
+        "Vaqtni nazorat qiladi"
+      ]
+    },
+    {
+      "id": "B02",
+      "floor": "f2",
+      "role": "tech",
+      "location": "2-qavat · Zal orqasi",
+      "path": [
+        [33.04, 40]
+      ],
+      "tasks": [
+        "Ovoz, mikrofon va proyektor",
+        "Video yozuv"
+      ],
+      "facing": "north"
+    },
+    {
+      "id": "B03",
+      "floor": "f2",
+      "role": "coord",
+      "location": "2-qavat · Hamkorlar stendlari",
+      "path": [
+        [11.72, 41.52],
+        [53.32, 41.52]
+      ],
+      "tasks": [
+        "2-qavat hamkorlari bilan ishlaydi",
+        "Davlat agentliklari stendlarini muvofiqlashtiradi"
+      ]
+    },
+    {
+      "id": "B04",
+      "floor": "f2",
+      "role": "vol",
+      "location": "2-qavat · Networking zona",
+      "path": [
+        [20.2, 18.72],
+        [20.2, 37.92]
+      ],
+      "tasks": [
+        "Networking ishtirokchilariga yordam",
+        "O‘rindiqlarga joylashtiradi"
+      ]
+    },
+    {
+      "id": "B05",
+      "floor": "f2",
+      "role": "cater",
+      "location": "2-qavat · Kofe-breyk",
+      "path": [
+        [24.76, 7.52]
+      ],
+      "tasks": [
+        "Kofe-breyk stolini boshqaradi",
+        "Suv va choy bilan ta’minlaydi"
+      ]
+    },
+    {
+      "id": "B06",
+      "floor": "f2",
+      "role": "media",
+      "location": "2-qavat · Butun qavat",
+      "path": [
+        [58.12, 16.32],
+        [58.12, 36.32]
+      ],
+      "tasks": [
+        "Foto va video suratga oladi",
+        "Ijtimoiy tarmoqlar uchun kontent"
+      ]
+    },
+    {
+      "id": "B07",
+      "floor": "f2",
+      "role": "sec",
+      "location": "2-qavat · Zinapoya",
+      "path": [
+        [7.72, 38.72]
+      ],
+      "tasks": [
+        "2-qavatda tartibni saqlaydi",
+        "Zinapoyada oqimni boshqaradi"
+      ],
+      "facing": "north"
+    }
+  ],
+  "tour": [
+    "A02",
+    "A07",
+    "B01",
+    "B05"
+  ]
+}

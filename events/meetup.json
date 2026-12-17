@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "id": "meetup",
+  "name": "Dev Meetup",
+  "venue": "Community Hall",
+  "floors": [
+    {
+      "id": "main",
+      "name": "Hall",
+      "width": 28,
+      "depth": 20,
+      "theme": "navy",
+      "stands": [
+        {
+          "label": "Welcome",
+          "x": 6,
+          "y": 16,
+          "width": 4,
+          "depth": 1.4,
+          "gold": true
+        },
+        {
+          "label": "Web Lab",
+          "x": 4,
+          "y": 4,
+          "width": 5,
+          "depth": 1.2
+        },
+        {
+          "label": "Open Data",
+          "x": 24,
+          "y": 4,
+          "width": 5,
+          "depth": 1.2
+        },
+        {
+          "label": "Coffee",
+          "x": 23,
+          "y": 15,
+          "width": 5,
+          "depth": 1.5,
+          "angle": -35
+        }
+      ],
+      "objects": [
+        {
+          "type": "box",
+          "material": "wood",
+          "x": 14,
+          "y": 3,
+          "width": 9,
+          "depth": 4,
+          "height": 0.4
+        },
+        {
+          "type": "box",
+          "material": "screen",
+          "x": 14,
+          "y": 1.3,
+          "width": 8,
+          "depth": 0.28,
+          "height": 3,
+          "bottom": 0.5
+        },
+        {
+          "type": "seats",
+          "points": [
+            [10.5, 7],
+            [11.9, 7],
+            [13.3, 7],
+            [14.7, 7],
+            [16.1, 7],
+            [17.5, 7],
+            [10.5, 8.5],
+            [11.9, 8.5],
+            [13.3, 8.5],
+            [14.7, 8.5],
+            [16.1, 8.5],
+            [17.5, 8.5],
+            [10.5, 10],
+            [11.9, 10],
+            [13.3, 10],
+            [14.7, 10],
+            [16.1, 10],
+            [17.5, 10],
+            [10.5, 11.5],
+            [11.9, 11.5],
+            [13.3, 11.5],
+            [14.7, 11.5],
+            [16.1, 11.5],
+            [17.5, 11.5]
+          ]
+        },
+        {
+          "type": "wall",
+          "from": [7.5, 1],
+          "to": [7.5, 5],
+          "height": 1.3
+        },
+        {
+          "type": "wall",
+          "from": [20.5, 1],
+          "to": [20.5, 5],
+          "height": 1.3
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "host",
+      "name": "Host",
+      "color": "#F7BA56",
+      "icon": "✦"
+    },
+    {
+      "id": "mentor",
+      "name": "Mentor",
+      "color": "#51D7BB",
+      "icon": "⌘"
+    },
+    {
+      "id": "speaker",
+      "name": "Speaker",
+      "color": "#AB95FB",
+      "icon": "◎"
+    }
+  ],
+  "staff": [
+    {
+      "id": "M01",
+      "floor": "main",
+      "role": "host",
+      "location": "Welcome desk",
+      "path": [
+        [6, 17.4]
+      ],
+      "tasks": [
+        "Check in guests and share the talk schedule."
+      ]
+    },
+    {
+      "id": "M02",
+      "floor": "main",
+      "role": "mentor",
+      "location": "Web Lab",
+      "path": [
+        [4, 6],
+        [4, 10]
+      ],
+      "tasks": [
+        "Help contributors run their first local build."
+      ]
+    },
+    {
+      "id": "M03",
+      "floor": "main",
+      "role": "speaker",
+      "location": "Main stage",
+      "path": [
+        [14, 5.5]
+      ],
+      "tasks": [
+        "Introduce the community projects."
+      ]
+    },
+    {
+      "id": "M04",
+      "floor": "main",
+      "role": "mentor",
+      "location": "Open Data",
+      "path": [
+        [24, 6]
+      ],
+      "tasks": [
+        "Explain the example data and review pull requests."
+      ]
+    },
+    {
+      "id": "M05",
+      "floor": "main",
+      "role": "host",
+      "location": "Coffee bar",
+      "path": [
+        [21, 16.5]
+      ],
+      "tasks": [
+        "Introduce newcomers to the team."
+      ]
+    }
+  ],
+  "tour": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+  ]
+}

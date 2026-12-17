@@ -1,0 +1,16 @@
+{
+  "name": "forum-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Configurable event maps, guided tours and a browser-based map editor",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/format.test.js",
+    "event:add": "node scripts/add-event.js",
+    "test:browser": "node tests/browser.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

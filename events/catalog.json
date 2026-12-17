@@ -1,0 +1,13 @@
+{
+  "default": "forum",
+  "events": [
+    {
+      "id": "forum",
+      "name": "Forum 3D"
+    },
+    {
+      "id": "meetup",
+      "name": "Dev Meetup"
+    }
+  ]
+}
