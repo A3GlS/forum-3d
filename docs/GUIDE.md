@@ -13,6 +13,17 @@
 - Bitta vazifani tanlash uchun uning nomini bosing. Boshqa vazifalarni ham qo‘sha olasiz. Oxirgi tanlangan vazifani yana bossangiz, barcha vazifalar ko‘rinadi.
 - Boshqa qavatga o‘tganda qidiruv va filtrlar tozalanadi. Joylashuvlar taxminiy. Belgilar oldindan berilgan yo‘nalishlarda harakatlanadi. Demo telefon raqamini yoki GPS joylashuvingizni so‘ramaydi.
 
+### O‘z xaritangizni yaratish
+
+1. [Studio muharririni oching](https://xasan044.github.io/forum-3d/studio.html?event=meetup). **Yangi xarita** tugmasini bosing yoki namuna ustida ishlang.
+2. Tadbir nomi, manzili va ID sini kiriting. Masalan, `maktab-forumi`. Qavatlarga nom bering, eni va uzunligini metrda ko‘rsating.
+3. **Joylashuv** bo‘limida **+ Stend** yoki **+ Belgi** tugmasini bosing. Tanlangan obyektni ko‘chirish uchun rejadagi bo‘sh nuqtani bosing. Aniq joylashuv uchun X va Y qiymatlarini kiriting.
+4. Belgining vazifasi, joyi va demo yo‘nalishida qatnashishini sozlang. Yangi rol, devor, stul yoki yurish yo‘nalishi kerak bo‘lsa, **JSON** bo‘limida [format bo‘yicha](FORMAT.md) kiriting va **Qo‘llash** tugmasini bosing.
+5. **3D ko‘rish** bilan tekshiring. **Studio** tugmasi orqali qoralamaga qayting. Nusxani saqlash uchun **JSON yuklash** tugmasini bosing. Yopilgan oynadagi qoralama yo‘qolishi mumkin.
+6. Faylni qayta ochish uchun **Import** tugmasini bosing. Boshqa odamlarga havola berish uchun JSON faylini [loyihangiz katalogiga qo‘shing](FORMAT.md#register-an-event). Qoralama havolasi faqat joriy oynada ishlaydi.
+
+**2D** tugmasi yengil rejani ko‘rsatadi. Rol va qidiruv filtrlari har ikki ko‘rinishda ishlaydi. Surat, haqiqiy telefon raqami, Telegram tokeni yoki shaxsiy ma’lumotlarni umumiy xaritaga kiritmang.
+
 <a id="ru"></a>
 ## По-русски
 
@@ -24,35 +35,17 @@
 - Выберите одну или несколько ролей. Снимите последнюю выбранную роль, чтобы показать все. Смена этажа сбрасывает поиск и фильтры.
 - Схема приблизительная. Перемещение меток задано заранее. Приложение не запрашивает координаты GPS или номер телефона.
 
-## Customize the demo
+### Своя карта в Studio
 
-Open [index.html](../index.html). The data comes before the scene setup. Keep names, contact details and credentials out of the public repository.
+1. Откройте [Studio](https://xasan044.github.io/forum-3d/studio.html?event=meetup&lang=en). Выберите **New map** или измените пример. Укажите название, место, уникальный ID и размеры в метрах.
+2. В разделе **Layout** добавьте стенд или маркер. Выберите объект и нажмите на свободное место на плане. Для точного размещения задайте X и Y.
+3. Укажите роль, задачи и участие в маршруте. Стены, дополнительные роли и пути перемещения можно задать через вкладку **JSON**. Нажмите **Apply JSON**.
+4. Нажмите **View in 3D**, проверьте маршрут и вернитесь через **Studio**. Нажмите **Download JSON**, чтобы сохранить копию. Черновик хранится в текущей вкладке.
+5. Используйте **Import**, чтобы открыть файл. Для публикации [добавьте карту в каталог](FORMAT.md#register-an-event). Ссылка на черновик работает только в текущей вкладке.
 
-| Setting | What to edit |
-| --- | --- |
-| `ROLES` | Label, color and icon for each role key. |
-| `STAFF` | Each entry has a unique code `n`, role key `r`, floor `f`, location `loc`, coordinates `path` and task list `d`. Use `f1` or `f2`. |
-| `P1`, `P2` | Convert coordinates from each plan to world coordinates. A single point keeps a marker still. Multiple points form a return path. |
-| `STANDS1`, `STANDS2` | Stand labels, positions, sizes and rotations. Keep the plan and floor geometry aligned. |
-| `tour` | Ordered list of existing staff codes. The URL parameter `?demo=1` starts at the first code. |
+### Troubleshooting
 
-For example, add this object to the `STAFF` array to place an extra volunteer on floor 1. Keep a comma between array entries.
-
-```js
-{
-  n: 'A11', r: 'vol', f: 'f1',
-  loc: '1-qavat · Asosiy foye',
-  path: [[1000, 1100]],
-  d: ['Mehmonlarga yo‘l ko‘rsatadi']
-}
-```
-
-If changing the data permanently, update the counts in the README. To launch from an existing Telegram bot, point its Mini App at the HTTPS deployment. The map also works directly in the browser.
-
-## Check a change
-
-1. Serve the project over HTTP as shown in the [README](../README.md). Open the root URL and confirm there are ten entries on floor 1 and seven on floor 2 with the default data.
-2. On the first floor, search for `ro'yxat` and `ro‘yxat`. Both should return A02 and A03. Clear the input, choose a role and verify that hidden markers cannot be selected.
-3. Run the tour at phone and desktop widths. Verify A02 → A07 → B01 → B05 and close it with **Yakunlash**. Press Escape on a keyboard to leave early.
-4. Inspect the page for contact links and real names before sharing. Confirm the browser does not prompt for location.
-5. If the map fails to appear, check WebGL support and connectivity to jsDelivr. Try a current browser and use **Qayta yuklash** to reload.
+- If the browser lacks WebGL or cannot load Three.js, the 2D map is available at `?view=plan`. It shows the start of each path.
+- If the event is missing, compare the URL, catalog ID, filename and ID inside the file. They are case-sensitive.
+- If Studio reports a field error, inspect the named property. Array indices start at zero. For a moving marker, all waypoints must remain inside the floor after a move.
+- If tab storage is unavailable, download your JSON, then import it in a browser with session storage enabled to preview it in 3D.

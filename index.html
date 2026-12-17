@@ -1,45 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forum 3D · Demo</title>
-<meta name="description" content="Forum 3D · Interactive event maps and guided tours for the browser and Telegram.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forum 3D · Demo</title>
+    <meta
+      name="description"
+      content="Forum 3D · Interactive event maps and guided tours for the browser and Telegram."
+    />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link href="./src/viewer.css" rel="stylesheet">
-</head>
-<body>
-<noscript><style>#load,#team,#top,#teamBtn,#tools,#hint{display:none}</style>JavaScript talab qilinadi.</noscript>
-<div id="load" role="status"><div><span class="logo">3D</span><span id="loading">Xarita yuklanmoqda…</span><a href="?view=plan">2D</a></div></div>
-<div id="stage"></div>
-<div id="tags"></div>
-<div id="top">
-  <div class="brand"><div><select id="events" aria-label="Tadbir"></select><small id="venue"></small></div></div>
-  <button id="demo">Demo</button>
-  <div class="seg" id="floors" role="group" aria-label="Qavatlar"></div>
-</div>
-<aside id="team">
-  <div class="grab"></div>
-  <div class="th">
-    <button id="teamClose" aria-label="Yopish">✕</button>
-    <h2><span id="teamTitle">Jamoa</span> <span id="cnt" style="color:var(--mut)"></span></h2>
-    <p id="subtitle"></p>
-    <input id="q" type="search" aria-label="Qidirish">
-  </div>
-  <div id="roles"></div>
-  <ul id="list"></ul>
-</aside>
-<button id="teamBtn" aria-controls="team">Jamoa ro‘yxati</button>
-<div id="card" role="region" aria-label="Jamoa a’zosi" aria-live="polite">
- <div class="grab"></div><button id="x" aria-label="Yopish">✕</button>
- <div id="cardIn"></div>
- <div id="tourNav" hidden><small id="tourStep"></small><button id="next"></button></div>
-</div>
-<div id="hint"></div>
-<nav id="tools"><a id="language"></a><a id="mode"></a><a id="edit" href="./studio.html">Studio</a></nav>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="./src/app.js"></script>
-</body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./src/viewer.css" rel="stylesheet" />
+  </head>
+  <body>
+    <noscript
+      ><style>
+        #load,
+        #team,
+        #top,
+        #teamBtn,
+        #tools,
+        #hint {
+          display: none;
+        }</style
+      >JavaScript talab qilinadi.</noscript
+    >
+    <div id="load" role="status">
+      <div>
+        <span class="logo">3D</span><span id="loading">Xarita yuklanmoqda…</span
+        ><a href="?view=plan">2D</a>
+      </div>
+    </div>
+    <div id="stage"></div>
+    <div id="tags"></div>
+    <div id="top">
+      <div class="brand">
+        <div>
+          <select id="events" aria-label="Tadbir"></select
+          ><small id="venue"></small>
+        </div>
+      </div>
+      <button id="demo">Demo</button>
+      <div class="seg" id="floors" role="group" aria-label="Qavatlar"></div>
+    </div>
+    <aside id="team">
+      <div class="grab"></div>
+      <div class="th">
+        <button id="teamClose" aria-label="Yopish">✕</button>
+        <h2><span id="teamTitle">Jamoa</span> <span id="cnt" style="color: var(--mut)"></span></h2>
+        <p id="subtitle"></p>
+        <input id="q" type="search" aria-label="Qidirish" />
+      </div>
+      <div id="roles"></div>
+      <ul id="list"></ul>
+    </aside>
+    <button id="teamBtn" aria-controls="team">Jamoa ro‘yxati</button>
+    <div id="card" role="region" aria-label="Jamoa a’zosi" aria-live="polite">
+      <div class="grab"></div>
+      <button id="x" aria-label="Yopish">✕</button>
+      <div id="cardIn"></div>
+      <div id="tourNav" hidden><small id="tourStep"></small><button id="next"></button></div>
+    </div>
+    <div id="hint"></div>
+    <nav id="tools">
+      <a id="language"></a><a id="mode"></a><a id="edit" href="./studio.html">Studio</a>
+    </nav>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
 </html>

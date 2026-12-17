@@ -29,7 +29,6 @@ jobs:
       - name: Check map, Studio and round trip in Chrome
         if: github.event_name != 'pull_request'
         env:
-          CAPTURE: 'yes'
           MODE: ${{ github.event_name }}
         run: |
           if [ "$MODE" = "workflow_dispatch" ]; then
@@ -41,10 +40,3 @@ jobs:
             export BASE_URL="http://127.0.0.1:8090/"
           fi
           npm run test:browser
-      - name: Prepare formatted public source files for review
-        if: always() && github.ref == 'refs/heads/platform-v1' && github.event_name == 'push'
-        run: |
-          npm install --ignore-scripts --no-audit --no-fund --no-save --package-lock=false prettier@3.6.2
-          for file in src/*.js src/*.css studio.html index.html scripts/*.js tests/format.test.js; do
-            node_modules/.bin/prettier --single-quote --print-width 105 "$file" | base64 -w 4096 | sed "s|^|FMT $file |"
-          done

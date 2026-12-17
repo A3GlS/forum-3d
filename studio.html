@@ -1,71 +1,117 @@
 <!doctype html>
 <html lang="uz">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forum 3D Studio</title>
-<link href="./src/studio.css" rel="stylesheet">
-</head>
-<body>
-<header>
-  <a class="home" href="./"><span>F</span> Forum 3D <b>Studio</b></a>
-  <div class="actions">
-    <button id="lang">EN</button>
-    <button id="import" data-en="Import">Import</button>
-    <input type="file" id="file" accept=".json,application/json" hidden>
-    <button id="export" data-en="Download JSON">JSON yuklash</button>
-    <button id="preview" class="primary" data-en="View in 3D ↗">3D ko‘rish ↗</button>
-  </div>
-</header>
-<main>
- <section class="workspace">
-   <div class="heading">
-     <div><small data-en="FLOOR PLAN">QAVAT REJASI</small><h1 id="title">Forum 3D</h1></div>
-     <select id="floor" aria-label="Floor"></select>
-   </div>
-   <div class="board"><div id="map"></div></div>
-   <div class="under">
-     <span id="stats"></span>
-     <button id="undo" disabled data-en="↶ Undo">↶ Bekor qilish</button>
-   </div>
-   <p class="tip" data-en="Choose a marker or stand, then click an empty spot to move it. The coordinates are in metres.">Belgi yoki stendni tanlang, so‘ng ko‘chirish uchun bo‘sh joyni bosing. O‘lchov birligi metr.</p>
-   <div id="message" role="status" aria-live="polite"></div>
- </section>
- <aside>
-   <nav>
-     <button data-tab="details" data-en="Event">Tadbir</button>
-     <button data-tab="items" data-en="Layout">Joylashuv</button>
-     <button data-tab="code">JSON</button>
-   </nav>
-   <section id="details">
-     <label><span data-en="Template">Namuna</span><select id="template"></select></label>
-     <div class="row"><button id="reset" data-en="Load template">Namunani ochish</button><button id="blank" data-en="New map">Yangi xarita</button></div>
-     <hr>
-     <label><span data-en="Event name">Tadbir nomi</span><input id="name" maxlength="48"></label>
-     <label><span data-en="Venue">Manzil</span><input id="venue" maxlength="80"></label>
-     <label><span data-en="Event ID">Tadbir ID</span><input id="slug" spellcheck="false" maxlength="40"></label>
-     <label><span data-en="Floor name">Qavat nomi</span><input id="levelName" maxlength="24"></label>
-     <div class="row">
-       <label><span data-en="Width">Eni</span><input type="number" id="width" min="6" max="200"></label>
-       <label><span data-en="Depth">Uzunligi</span><input type="number" id="depth" min="6" max="200"></label>
-     </div>
-     <div class="row"><select id="theme" aria-label="Theme"><option value="navy" data-en="Night">Tungi</option><option value="stone" data-en="Stone">Tosh</option></select>
-     <button id="addFloor" data-en="+ Floor">+ Qavat</button></div>
-   </section>
-   <section id="items" hidden>
-     <div class="row"><button id="addStaff" data-en="+ Marker">+ Belgi</button><button id="addStand" data-en="+ Stand">+ Stend</button></div>
-     <label><span data-en="Selected item">Tanlangan obyekt</span><select id="item"></select></label>
-     <div id="objectFields"></div>
-     <button class="danger" id="remove" data-en="Remove item">Obyektni o‘chirish</button>
-   </section>
-   <section id="code" hidden>
-     <p data-en="Edit roles, routes, walls and objects. Apply changes before previewing or exporting.">Rollar, yo‘nalishlar, devor va obyektlarni tahrirlang. Ko‘rish yoki saqlashdan oldin o‘zgarishlarni qo‘llang.</p>
-     <textarea id="json" aria-label="Event JSON" spellcheck="false"></textarea>
-     <div class="row"><button id="discard" data-en="Discard">Bekor qilish</button><button id="apply" class="primary" data-en="Apply JSON">Qo‘llash</button></div>
-   </section>
-   <footer data-en="Drafts stay in this browser tab. Download the JSON to keep a copy. Use fictional data.">Qoralama shu oynada saqlanadi. Nusxa uchun JSON faylini yuklab oling. Namunaviy ma’lumot ishlating.</footer>
- </aside>
-</main>
-<script type="module" src="./src/studio.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forum 3D Studio</title>
+    <link href="./src/studio.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <a class="home" href="./"><span>F</span> Forum 3D <b>Studio</b></a>
+      <div class="actions">
+        <button id="lang">EN</button>
+        <button id="import" data-en="Import">Import</button>
+        <input type="file" id="file" accept=".json,application/json" hidden />
+        <button id="export" data-en="Download JSON">JSON yuklash</button>
+        <button id="preview" class="primary" data-en="View in 3D ↗">3D ko‘rish ↗</button>
+      </div>
+    </header>
+    <main>
+      <section class="workspace">
+        <div class="heading">
+          <div>
+            <small data-en="FLOOR PLAN">QAVAT REJASI</small>
+            <h1 id="title">Forum 3D</h1>
+          </div>
+          <select id="floor" aria-label="Floor"></select>
+        </div>
+        <div class="board"><div id="map"></div></div>
+        <div class="under">
+          <span id="stats"></span>
+          <button id="undo" disabled data-en="↶ Undo">↶ Bekor qilish</button>
+        </div>
+        <p
+          class="tip"
+          data-en="Choose a marker or stand, then click an empty spot to move it. The coordinates are in metres."
+        >
+          Belgi yoki stendni tanlang, so‘ng ko‘chirish uchun bo‘sh joyni bosing. O‘lchov birligi metr.
+        </p>
+        <div id="message" role="status" aria-live="polite"></div>
+      </section>
+      <aside>
+        <nav>
+          <button data-tab="details" data-en="Event">Tadbir</button>
+          <button data-tab="items" data-en="Layout">Joylashuv</button>
+          <button data-tab="code">JSON</button>
+        </nav>
+        <section id="details">
+          <label
+            ><span data-en="Template">Namuna</span
+            ><select id="template"></select
+          ></label>
+          <div class="row">
+            <button id="reset" data-en="Load template">Namunani ochish</button
+            ><button id="blank" data-en="New map">Yangi xarita</button>
+          </div>
+          <hr />
+          <label><span data-en="Event name">Tadbir nomi</span><input id="name" maxlength="48" /></label>
+          <label><span data-en="Venue">Manzil</span><input id="venue" maxlength="80" /></label>
+          <label
+            ><span data-en="Event ID">Tadbir ID</span><input id="slug" spellcheck="false" maxlength="40"
+          /></label>
+          <label
+            ><span data-en="Floor name">Qavat nomi</span><input id="levelName" maxlength="24"
+          /></label>
+          <div class="row">
+            <label
+              ><span data-en="Width">Eni</span><input type="number" id="width" min="6" max="200"
+            /></label>
+            <label
+              ><span data-en="Depth">Uzunligi</span><input type="number" id="depth" min="6" max="200"
+            /></label>
+          </div>
+          <div class="row">
+            <select id="theme" aria-label="Theme">
+              <option value="navy" data-en="Night">Tungi</option>
+              <option value="stone" data-en="Stone">Tosh</option>
+            </select>
+            <button id="addFloor" data-en="+ Floor">+ Qavat</button>
+          </div>
+        </section>
+        <section id="items" hidden>
+          <div class="row">
+            <button id="addStaff" data-en="+ Marker">+ Belgi</button
+            ><button id="addStand" data-en="+ Stand">+ Stend</button>
+          </div>
+          <label
+            ><span data-en="Selected item">Tanlangan obyekt</span
+            ><select id="item"></select
+          ></label>
+          <div id="objectFields"></div>
+          <button class="danger" id="remove" data-en="Remove item">Obyektni o‘chirish</button>
+        </section>
+        <section id="code" hidden>
+          <p
+            data-en="Edit roles, routes, walls and objects. Apply changes before previewing or exporting."
+          >
+            Rollar, yo‘nalishlar, devor va obyektlarni tahrirlang. Ko‘rish yoki saqlashdan oldin
+            o‘zgarishlarni qo‘llang.
+          </p>
+          <textarea id="json" aria-label="Event JSON" spellcheck="false"></textarea>
+          <div class="row">
+            <button id="discard" data-en="Discard">Bekor qilish</button
+            ><button id="apply" class="primary" data-en="Apply JSON">Qo‘llash</button>
+          </div>
+        </section>
+        <footer
+          data-en="Drafts stay in this browser tab. Download the JSON to keep a copy. Use fictional data."
+        >
+          Qoralama shu oynada saqlanadi. Nusxa uchun JSON faylini yuklab oling. Namunaviy ma’lumot
+          ishlating.
+        </footer>
+      </aside>
+    </main>
+    <script type="module" src="./src/studio.js"></script>
+  </body>
 </html>

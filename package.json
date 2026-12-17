@@ -6,7 +6,7 @@
   "description": "Configurable event maps, guided tours and a browser-based map editor",
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/format.test.js",
+    "test": "node --test tests/format.test.js tests/registration.test.js",
     "event:add": "node scripts/add-event.js",
     "test:browser": "node tests/browser.js"
   },

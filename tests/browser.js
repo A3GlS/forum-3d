@@ -24,20 +24,7 @@ async function check(width){
     assert.ok(b&&b.x>=-1&&b.x+b.width<=width+1,selector+' outside viewport: '+JSON.stringify(b));
   }
   const count=async n=>assert.equal(await el('#list .person').count(),n);
-  if(process.env.CAPTURE==='yes'){
-    const capture=async name=>{
-      const shot=await page.screenshot({type:'jpeg',quality:86});
-      const encoded=shot.toString('base64');
-      for(const part of encoded.match(/.{1,8000}/g))console.log('SHOT_'+name+width+' '+part);
-    };
-    await open('studio.html?event=meetup&lang=en');
-    await capture('studio');
-    await open('?event=forum');
-    await el('#stage canvas').waitFor();
-    await page.waitForTimeout(1200);
-    await capture('map');
-  }
-  await open('?demo=1');
+  await open('?event=forum&demo=1');
   await el('#stage canvas').waitFor();
   assert.equal(await el('a[href^="tel:"]').count(),0);
   for(const id of ['A02','A07','B01','B05']){
