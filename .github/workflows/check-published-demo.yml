@@ -1,9 +1,6 @@
 name: Check published Forum 3D demo
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/check-published-demo.yml']
 
 permissions: {}
 
@@ -12,12 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check public project metadata
-        if: github.event_name == 'push'
-        continue-on-error: true
-        run: |
-          curl -fsSL --retry 2 --max-time 15 "https://api.github.com/users/$GITHUB_REPOSITORY_OWNER" |
-            jq -er '"Public owner profile created on " + .created_at'
       - name: Prepare Chrome test client
         run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
       - name: Test the live map at two screen sizes
